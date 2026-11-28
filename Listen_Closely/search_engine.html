@@ -37,6 +37,35 @@
     />
   </head>
   <body>
+    <!-- Website_Format -->
+    <div class="page">
+      <h1>The Fold line</h1>
+      <article>
+        <h2>Design Ideas</h2>
+        <div class="design">
+          <h3>Animals Patterns</h3>
+          <img src="image/leopard_patterns.png" alt="leopard_patterns" />
+          <p>Leopard patterns are getting back!</p>
+        </div>
+        <div class="design">
+          <h3>Dolka Polt</h3>
+          <img src="image/dolka.png" alt="polka_patterns" />
+          <p>
+            Dolka Polt patterns with brown and blue as colour combination are
+            trendy!
+          </p>
+        </div>
+        <div class="design">
+          <h3>Fruits Patterns</h3>
+          <img src="image/fruits-patterns.png" alt="fruits_patterns" />
+          <p>
+            The inside of the fruit has become a visual feature of the suitcase
+            as a whole
+          </p>
+        </div>
+      </article>
+    </div>
+
     <div class="broswer-content">
       <!-- SCREEN 1: WATERWOLF HOME -->
       <div id="browser-home">
@@ -134,8 +163,10 @@
       const nextButton = document.getElementById("next-button");
       const choices = document.getElementById("choices");
       const browserHome = document.getElementById("browser-home");
+      const browserContent = document.querySelector(".broswer-content");
       const searchResults = document.getElementById("search-results");
       const searchStart = document.getElementById("search-start");
+      const searchDesign = document.querySelector(".page");
 
       nextButton.addEventListener("click", function () {
         if (dialogueIndex < dialogues.length - 1) {
@@ -163,6 +194,8 @@
         dialogueText.textContent =
           "Yeah, I'll check it myself. \nI can see that polka dots are trending, especially in blue and brown colour palettes. \nNext, animal prints like leopard and fruit patterns seem to be making a comeback.";
         choices.style.display = "none";
+        searchDesign.style.display = "block";
+        browserContent.style.display = "none";
         document.querySelector(".dialogue").classList.remove("game-prompt");
       });
 

@@ -15,12 +15,12 @@ body {
 
 .broswer-content {
   position: absolute;
-  top: 12%;
+  top: 10%;
   left: 50%;
   transform: translateX(-50%);
 
-  width: 65%;
-  height: 70%;
+  width: 58%;
+  height: 76%;
 
   padding: 16px;
   box-sizing: border-box;
@@ -303,4 +303,46 @@ body {
 
 button {
   cursor: inherit;
+}
+
+.page {
+  background-color: rgb(216, 2, 102);
+
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 58%;
+  height: 76%;
+
+  padding: 16px;
+  box-sizing: border-box;
+
+  display: none;
+
+  font-family: "Tiny5", serif;
+  color: rgb(0, 255, 213);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0, 255, 213) rgb(255, 0, 119);
+}
+
+/* Scroll instruction*/
+
+.scroll-hint {
+  color: rgb(255, 0, 81);
+  font-family: "Tiny5", serif;
+  font-size: 16px;
+  text-align: center;
+}
+
+.design img {
+  width: 250px;
+  height: 200px;
+  object-fit: fill;
+  image-rendering: pixelated;
 }

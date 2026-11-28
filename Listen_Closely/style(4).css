@@ -27,7 +27,6 @@ body {
 
   background-color: rgb(185, 19, 114);
   color: rgb(65, 234, 212);
-  box-sizing: border-box;
 
   scrollbar-width: thin;
   scrollbar-color: rgb(65, 234, 212) rgb(185, 19, 114);
@@ -234,7 +233,8 @@ body {
     crosshair;
 }
 
-#open-button {
+#open-button,
+#open-mail {
   /*Font*/
 
   font-family: "Tiny5", serif;
@@ -252,13 +252,15 @@ body {
     crosshair;
 }
 
-#open-button:hover {
+#open-button:hover,
+#open-mail:hover {
   background-color: rgb(0, 255, 213);
   color: rgb(255, 0, 119);
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
-#open-button:hover {
+#open-button:hover,
+#open-mail:hover {
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
@@ -309,12 +311,12 @@ button {
   background-color: rgb(216, 2, 102);
 
   position: absolute;
-  top: 10%;
+  top: 10.8%;
   left: 50%;
   transform: translateX(-50%);
 
-  width: 58%;
-  height: 76%;
+  width: 70%;
+  height: 74.7%;
 
   padding: 16px;
   box-sizing: border-box;
@@ -388,4 +390,27 @@ button {
   image-rendering: pixelated;
   position: relative;
   top: 15px;
+}
+
+.notification {
+  background-color: #fdfffc;
+  box-sizing: border-box;
+
+  position: fixed;
+  bottom: 19%;
+  left: 65%;
+  width: 280px;
+  padding: 15px;
+  z-index: 10;
+
+  display: none;
+
+  color: #ff0022;
+  font-family: "Tiny5", serif;
+  font-size: 16px;
+}
+
+.notification h1 {
+  font-size: 22px;
+  margin: 0;
 }

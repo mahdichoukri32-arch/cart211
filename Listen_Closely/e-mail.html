@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+
+    <!--Meta Description for my website-->
+    <meta
+      name="Description"
+      content="Explore the visual game, Listen closely"
+    />
+
+    <!--Open Graph for Social Sharing-->
+    <meta property="og:title" content="Home Page" />
+    <meta
+      property="og:Description"
+      content="Explore the visual game, Listen closely"
+    />
+
+    <!--Author and Copyright-->
+    <meta name="author" content="Mariam-Choukri Mahdi" />
+    <meta
+      name="copyrith"
+      content="Mariam-Choukri Mahdi, student project, 2026"
+    />
+
+    <!--External Stylesheet-->
+    <link rel="Stylesheet" href="style(4).css" />
+
+    <!--The new Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="Stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Website_Format -->
+    <div class="page">
+      <h1>The Fold line</h1>
+      <article>
+        <h2>Design Ideas</h2>
+        <div class="design">
+          <h3>Animals Patterns</h3>
+          <img src="image/leopard_patterns.png" alt="leopard_patterns" />
+          <p>Leopard patterns are getting back!</p>
+        </div>
+        <div class="design">
+          <h3>Dolka Polt</h3>
+          <img src="image/dolka.png" alt="polka_patterns" />
+          <p>
+            Dolka Polt patterns with brown and blue as colour combination are
+            trendy!
+          </p>
+        </div>
+        <div class="design">
+          <h3>Fruits Patterns</h3>
+          <img src="image/fruits-patterns.png" alt="fruits_patterns" />
+          <p>
+            The inside of the fruit has become a visual feature of the suitcase
+            as a whole
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="broswer-content">
+      <!-- SCREEN 1: WATERWOLF HOME -->
+      <div id="browser-home">
+        <img src="image/Waterwolf.png" alt="Waterworlf logo" />
+
+        <h1>Waterworlf</h1>
+
+        <p>What are you searching for today?</p>
+
+        <button id="search-start">SEARCH</button>
+      </div>
+
+      <!-- SCREEN 2: SEARCH RESULTS -->
+
+      <div id="search-results">
+        <!--Waterwolf search engine-->
+
+        <h2>Waterwolf</h2>
+
+        <p class="scroll-hint">SCROLL ↓</p>
+
+        <div class="search-bar">
+          <span>Popular design patterns summer 2026</span>
+          <span>⌕</span>
+        </div>
+
+        <div class="results-layout">
+          <!--Research listings-->
+          <div class="research-list">
+            <!--FIRST RESULT-->
+            <div class="research">
+              <!--Esthétique-->
+              <h3>Esthétique</h3>
+              <p class="link">
+                https://www.esthétique.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
+              </p>
+              The Top 10 patterns design, you must know for the years XXXX
+            </div>
+
+            <!--SECOND RESULT-->
+            <!--The Fold Line-->
+            <div class="research">
+              <h3>The Fold Line</h3>
+              <p>Dolk Polta, Leopard stripes, what is trending this summer!</p>
+              <p class="link">
+                https://www.thefoldline.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
+              </p>
+            </div>
+
+            <!--THIRD RESULT-->
+            <!--Alexandra Query-->
+            <div class="research">
+              <h3>Alexandra Query</h3>
+              <p>The XXXX Trends To Look up for this season</p>
+              <p class="link">
+                https://www.thefoldline.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
+              </p>
+            </div>
+          </div>
+          <!-- END OF RESEARCH LIST -->
+          <!-- AI_Format -->
+          <div class="ai-title">
+            <div id="ai-page">
+              <img src="image/Cursor.png" alt="Eye icon" />
+              <h1>Waterwolf AI</h1>
+              <article>
+                <p>Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                <div class="design">
+                  <img
+                    src="image/leopard_patterns.png"
+                    alt="leopard_patterns"
+                  />
+                </div>
+                <div class="design">
+                  <img src="image/dolka.png" alt="polka_patterns" />
+                </div>
+                <div class="design">
+                  <img src="image/fruits-patterns.png" alt="fruits_patterns" />
+                </div>
+                <p>Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <!-- END OF RESULTS LAYOUT -->
+      </div>
+      <!-- END OF SEARCH RESULTS -->
+    </div>
+    <!-- END OF BROWSER WINDOW -->
+
+    <!-- Visual novel dialogue box-->
+    <div class="dialogue">
+      <img id="game-eye" src="image/Cursor.png" alt="Eye icon" />
+
+      <p id="dialogue-text">
+        Okay, what was I looking for again? Let me open the search engine.
+      </p>
+
+      <!--Character's thoughts and NEXT button-->
+      <button id="next-button">NEXT</button>
+    </div>
+
+    <!--Character's thoughts and NEXT button-->
+    <div id="choices">
+      <button id="ai-button">LISTEN TO THE AI</button>
+      <button id="open-button">OPEN THE LINK</button>
+    </div>
+
+    <!--Java Script code-->
+    <script>
+      const dialogues = [
+        "Okay, what was I looking for again? Let me open the search engine.",
+        "What are the most popular design patterns this summer?",
+        "Oh! This website, The Fold Line, seems legitimate, but I want to make sure.",
+        "Would you like AI to help you?",
+      ];
+
+      let dialogueIndex = 0;
+
+      const dialogueText = document.getElementById("dialogue-text");
+      const nextButton = document.getElementById("next-button");
+      const choices = document.getElementById("choices");
+      const browserHome = document.getElementById("browser-home");
+      const browserContent = document.querySelector(".broswer-content");
+      const searchResults = document.getElementById("search-results");
+      const searchStart = document.getElementById("search-start");
+      const searchDesign = document.querySelector(".page");
+      const aiPage = document.getElementById("ai-page");
+
+      nextButton.addEventListener("click", function () {
+        if (dialogueIndex < dialogues.length - 1) {
+          dialogueIndex++;
+          dialogueText.textContent = dialogues[dialogueIndex];
+        }
+        if (dialogueIndex === dialogues.length - 1) {
+          nextButton.style.display = "none";
+          choices.style.display = "flex";
+          document.querySelector(".dialogue").classList.add("game-prompt");
+        }
+      });
+
+      const aiButton = document.getElementById("ai-button");
+      const openButton = document.getElementById("open-button");
+
+      aiButton.addEventListener("click", function () {
+        dialogueText.textContent =
+          "Let's see what the AI chatbot has to say about this website. \nApparently, the most popular patterns this year are polka dots, leopard prints, and fruit patterns.";
+        choices.style.display = "none";
+        aiPage.style.display = "block";
+        document.querySelector(".dialogue").classList.remove("game-prompt");
+      });
+
+      openButton.addEventListener("click", function () {
+        dialogueText.textContent =
+          "Yeah, I'll check it myself. \nI can see that polka dots are trending, especially in blue and brown colour palettes. \nNext, animal prints like leopard and fruit patterns seem to be making a comeback.";
+        choices.style.display = "none";
+        searchDesign.style.display = "block";
+        browserContent.style.display = "none";
+        document.querySelector(".dialogue").classList.remove("game-prompt");
+      });
+
+      searchStart.addEventListener("click", function () {
+        browserHome.style.display = "none";
+        searchResults.style.display = "block";
+      });
+    </script>
+  </body>
+</html>

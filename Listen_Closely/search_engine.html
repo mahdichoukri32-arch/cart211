@@ -92,39 +92,65 @@
           <span>⌕</span>
         </div>
 
-        <!--Research listings-->
-        <div class="research-list">
-          <!--FIRST RESULT-->
-          <div class="research">
-            <!--Esthétique-->
-            <h3>Esthétique</h3>
-            <p class="link">
-              https://www.esthétique.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
-            </p>
-            The Top 10 patterns design, you must know for the years XXXX
-          </div>
+        <div class="results-layout">
+          <!--Research listings-->
+          <div class="research-list">
+            <!--FIRST RESULT-->
+            <div class="research">
+              <!--Esthétique-->
+              <h3>Esthétique</h3>
+              <p class="link">
+                https://www.esthétique.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
+              </p>
+              The Top 10 patterns design, you must know for the years XXXX
+            </div>
 
-          <!--SECOND RESULT-->
-          <!--The Fold Line-->
-          <div class="research">
-            <h3>The Fold Line</h3>
-            <p>Dolk Polta, Leopard stripes, what is trending this summer!</p>
-            <p class="link">
-              https://www.thefoldline.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
-            </p>
-          </div>
+            <!--SECOND RESULT-->
+            <!--The Fold Line-->
+            <div class="research">
+              <h3>The Fold Line</h3>
+              <p>Dolk Polta, Leopard stripes, what is trending this summer!</p>
+              <p class="link">
+                https://www.thefoldline.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
+              </p>
+            </div>
 
-          <!--THIRD RESULT-->
-          <!--Alexandra Query-->
-          <div class="research">
-            <h3>Alexandra Query</h3>
-            <p>The XXXX Trends To Look up for this season</p>
-            <p class="link">
-              https://www.thefoldline.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
-            </p>
+            <!--THIRD RESULT-->
+            <!--Alexandra Query-->
+            <div class="research">
+              <h3>Alexandra Query</h3>
+              <p>The XXXX Trends To Look up for this season</p>
+              <p class="link">
+                https://www.thefoldline.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
+              </p>
+            </div>
+          </div>
+          <!-- END OF RESEARCH LIST -->
+          <!-- AI_Format -->
+          <div class="ai-title">
+            <div id="ai-page">
+              <img src="image/Cursor.png" alt="Eye icon" />
+              <h1>Waterwolf AI</h1>
+              <article>
+                <p>Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                <div class="design">
+                  <img
+                    src="image/leopard_patterns.png"
+                    alt="leopard_patterns"
+                  />
+                </div>
+                <div class="design">
+                  <img src="image/dolka.png" alt="polka_patterns" />
+                </div>
+                <div class="design">
+                  <img src="image/fruits-patterns.png" alt="fruits_patterns" />
+                </div>
+                <p>Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+              </article>
+            </div>
           </div>
         </div>
-        <!-- END OF RESEARCH LIST -->
+        <!-- END OF RESULTS LAYOUT -->
       </div>
       <!-- END OF SEARCH RESULTS -->
     </div>
@@ -167,6 +193,7 @@
       const searchResults = document.getElementById("search-results");
       const searchStart = document.getElementById("search-start");
       const searchDesign = document.querySelector(".page");
+      const aiPage = document.getElementById("ai-page");
 
       nextButton.addEventListener("click", function () {
         if (dialogueIndex < dialogues.length - 1) {
@@ -187,6 +214,7 @@
         dialogueText.textContent =
           "Let's see what the AI chatbot has to say about this website. \nApparently, the most popular patterns this year are polka dots, leopard prints, and fruit patterns.";
         choices.style.display = "none";
+        aiPage.style.display = "block";
         document.querySelector(".dialogue").classList.remove("game-prompt");
       });
 

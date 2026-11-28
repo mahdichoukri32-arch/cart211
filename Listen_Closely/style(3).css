@@ -49,13 +49,12 @@ body {
   display: none;
   position: absolute;
 
-  left: 820px;
-  top: 614px;
+  left: 55.5%;
+  top: 80%;
 
-  width: 68px;
-  height: 50px;
+  width: 5.3%;
+  height: 6.5%;
 
-  /*background: transparent;*/
   border: none;
   cursor:
     url("image/Close_eye.png") 0 0,

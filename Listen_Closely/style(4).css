@@ -311,12 +311,12 @@ button {
   background-color: rgb(216, 2, 102);
 
   position: absolute;
-  top: 10.8%;
+  top: 10.2%;
   left: 50%;
   transform: translateX(-50%);
 
-  width: 70%;
-  height: 74.7%;
+  width: 58%;
+  height: 76.5%;
 
   padding: 16px;
   box-sizing: border-box;

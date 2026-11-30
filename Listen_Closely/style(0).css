@@ -29,16 +29,7 @@ body {
   height: 60%;
 }
 
-.computer {
-  position: absolute;
-  left: 44%;
-  top: 19.85%;
-  width: 38%;
-  height: 60%;
-}
-
-.phone:hover,
-.computer:hover {
+.phone:hover {
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;

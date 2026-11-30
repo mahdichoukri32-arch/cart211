@@ -149,9 +149,12 @@
         if (dialogueIndex < dialogues.length - 1) {
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
-        }
-        if (dialogueIndex === dialogues.length - 1) {
-          nextButton.style.display = "none";
+
+          if (dialogueIndex === dialogues.length - 1) {
+            nextButton.textContent = "CONTINUE →";
+          }
+        } else {
+          window.location.href = "social_media.html";
         }
       });
 
@@ -166,7 +169,7 @@
         mailList.style.display = "none";
         aiContent.style.display = "block";
 
-        dialogueText.textContent = "How does it already sknow?";
+        dialogueText.textContent = "How does it already know !?";
       });
 
       backFold.addEventListener("click", function () {

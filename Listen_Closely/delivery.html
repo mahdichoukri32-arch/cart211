@@ -129,6 +129,11 @@
       }
 
       nextButton.addEventListener("click", function () {
+        if (nextButton.textContent === "CONTINUE →") {
+          window.location.href = "computer.html";
+          return;
+        }
+
         if (dialogueIndex < dialogues.length - 1) {
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
@@ -151,6 +156,9 @@
         choices.style.display = "none";
         deliveryHome.style.display = "none";
         document.querySelector(".dialogue").classList.remove("game-prompt");
+
+        nextButton.textContent = "CONTINUE →";
+        nextButton.style.display = "block";
       });
 
       saveButton.addEventListener("click", function () {
@@ -159,6 +167,9 @@
         choices.style.display = "none";
         deliveryHome.style.display = "none";
         document.querySelector(".dialogue").classList.remove("game-prompt");
+
+        nextButton.textContent = "CONTINUE →";
+        nextButton.style.display = "block";
       });
     </script>
   </body>

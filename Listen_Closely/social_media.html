@@ -26,7 +26,7 @@
     />
 
     <!--External Stylesheet-->
-    <link rel="Stylesheet" href="style(2).css" />
+    <link rel="Stylesheet" href="style(5).css" />
 
     <!--The new Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,49 +38,74 @@
   </head>
   <body>
     <!--Delivery app interface-->
-    <div id="delivery-home">
-      <h1>Crave it</h1>
 
-      <p>Would you like to order in?</p>
-      <button id="restaurant">RESTAURANT LIST</button>
-    </div>
-
-    <div class="delivery-content">
-      <h2>What's nearby</h2>
+    <div class="social-media">
+      <h2>Hearts2Heards</h2>
 
       <!--Scroll to see all -->
       <p class="scroll-hint">SCROLL ↓</p>
 
       <!--Restaurant listings-->
-      <div class="restaurant-list">
-        <div class="restaurant">
+      <div class="social-list">
+        <div class="social">
           <!--Pizzabolic-->
-          <h3>Pizzabolic</h3>
-          <img id="restaurant-image" src="image/pizza.png" alt="pizza" />
-          <p>New Brazilian Pizza to celebrate Mardi Gras!</p>
+          <h3>New Friends!!</h3>
+          <img
+            id="social-image"
+            src="image/dog_cute.png"
+            alt="two adorable puppies"
+          />
+          <p>
+            Our beautiful pupies, Samba has been reconnected to its little
+            brothers. Say hello, to Zumba 🐶!!
+          </p>
+          <p class="likes">♡ 800 likes</p>
         </div>
 
         <!--Sichuan-->
-        <div class="restaurant">
-          <img
-            id="restaurant-image"
-            src="image/orange-chicken.png"
-            alt="orange-chicken"
-          />
-          <h3>Sichuan ❀</h3>
-          <p>Try out our delicious and authentic orange chicken plate!!</p>
+        <div class="social">
+          <img id="social-image" src="image/pizza.png" alt="orange-chicken" />
+          <h3>Pizzabolic ✔︎</h3>
+          <p>Two large pizza and a bucket of 6 wings for 10 $ every XXX 🍕!</p>
+          <p class="likes">♡ 150 likes</p>
+        </div>
+
+        <!--December-->
+        <div class="social">
+          <h3>Coffee Break</h3>
+          <img id="social-image" src="image/best-coffee.png" alt="coffee" />
+          <p>
+            After a long week, what is not better than a good latte from
+            December café !!
+          </p>
+          <p class="likes">♡ 50 likes</p>
         </div>
 
         <!--Out-In-->
-        <div class="restaurant">
+        <div class="social">
           <h3>Out-In</h3>
           <img
-            id="restaurant-image"
-            src="image/burger.png"
-            alt="orange-chicken"
+            id="social-image"
+            src="image/burger_restaurant.png"
+            alt="burger"
           />
-          <p>Two burgers and nuggets — $13!</p>
-          <p class="limited-offer">Offer will end in 30 minutes !!!</p>
+          <p>New location open tommorrow !!</p>
+          <p>
+            The new Out-In will be next the station XXX and will get an new
+            interior design from the others location. We wait for you!!
+          </p>
+          <p class="likes">♡ 128 likes</p>
+        </div>
+
+        <!--Data collect-->
+        <div class="social">
+          <h3>Question ? 🧐</h3>
+          <p>
+            Don't yall realize we get our social media and even other plateform
+            algorithm a bit too precise<br />
+            It seem our electornic devices listen to us
+          </p>
+          <p class="likes">♡ 10 likes</p>
         </div>
 
         <!--Out In
@@ -95,70 +120,43 @@
 
     <!-- Visual novel dialogue box-->
     <div class="dialogue">
-      <img id="game-eye" src="image/Cursor.png" alt="Eye icon" />
-
-      <p id="dialogue-text">Let's see what's nearby.</p>
+      <p id="dialogue-text">Let's take a break and check Hearts2Heards..</p>
 
       <!--Character's thoughts and NEXT button-->
       <button id="next-button">NEXT</button>
     </div>
 
-    <!--Character's thoughts and NEXT button-->
-    <div id="choices">
-      <button id="order-button">ORDER THIS COMBO</button>
-      <button id="save-button">SAVE YOUR POCKET</button>
-    </div>
-
     <script>
       const dialogues = [
-        "Let's see what's nearby.",
-        "Pizzabolic... I could really go for a good slice, but not today.",
-        "Chinese takeout? I don't really like the orange chicken from this place.",
-        "Oh! Burgers! And they have a great combo: two burgers and nuggets for $13.",
+        "Let's take a break and check my Hearts2Heards.",
+        "Those are such cute puppies !!",
+        "Now there is an interesting promotion. \nIt seems it's for the month. They are generous!!",
+        "It's been a while, I didn't see Charlie. I want to meet her again. But, I don't have time...",
+        "Wait!",
+        "There is a new Out-In location and it's near by my home. I would no longer have to wait 30 minutes!",
+        "But it's so weird that they appear after I command from them.",
+        "Look a post talking about that. I don't know if I can relate completely. Maybe it's coincidence!",
       ];
 
       let dialogueIndex = 0;
 
       const dialogueText = document.getElementById("dialogue-text");
-      const deliveryHome = document.getElementById("delivery-home");
       const nextButton = document.getElementById("next-button");
-      const choices = document.getElementById("choices");
 
       if (dialogueIndex === 0) {
-        deliveryHome.style.display = "flex";
       }
 
       nextButton.addEventListener("click", function () {
         if (dialogueIndex < dialogues.length - 1) {
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
-          deliveryHome.style.display = "none";
+
+          if (dialogueIndex === dialogues.length - 1) {
+            nextButton.textContent = "CONTINUE →";
+          }
+        } else {
+          window.location.href = "talk_to_yourself.html";
         }
-        if (dialogueIndex === dialogues.length - 1) {
-          nextButton.style.display = "none";
-          choices.style.display = "flex";
-          document.querySelector(".dialogue").classList.add("game-prompt");
-          deliveryHome.style.display = "none";
-        }
-      });
-
-      const orderButton = document.getElementById("order-button");
-      const saveButton = document.getElementById("save-button");
-
-      orderButton.addEventListener("click", function () {
-        dialogueText.textContent =
-          "Maybe it's my lucky day. I'll order that right now. It should arrive in 30 minutes. \nIn the meantime, I still have a bag of nuts tucked away in the cupboard.";
-        choices.style.display = "none";
-        deliveryHome.style.display = "none";
-        document.querySelector(".dialogue").classList.remove("game-prompt");
-      });
-
-      saveButton.addEventListener("click", function () {
-        dialogueText.textContent =
-          "Yeah, this seems a bit pricey, especially since the nugget portion only comes with three nuggets. \nMaybe I should just figure out what I can cook with what I have at home.";
-        choices.style.display = "none";
-        deliveryHome.style.display = "none";
-        document.querySelector(".dialogue").classList.remove("game-prompt");
       });
     </script>
   </body>

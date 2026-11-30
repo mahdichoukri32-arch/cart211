@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+
+    <!--Meta Description for my website-->
+    <meta
+      name="Description"
+      content="Explore the visual game, Listen closely"
+    />
+
+    <!--Open Graph for Social Sharing-->
+    <meta property="og:title" content="Home Page" />
+    <meta
+      property="og:Description"
+      content="Explore the visual game, Listen closely"
+    />
+
+    <!--Author and Copyright-->
+    <meta name="author" content="Mariam-Choukri Mahdi" />
+    <meta
+      name="copyrith"
+      content="Mariam-Choukri Mahdi, student project, 2026"
+    />
+
+    <!--External Stylesheet-->
+    <link rel="Stylesheet" href="style(7).css" />
+
+    <!--The new Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="Stylesheet"
+    />
+  </head>
+  <body>
+    <div class="dialogue">
+      <p id="dialogue-text">
+        But why did I receive those recommendations in my inbox?
+      </p>
+
+      <button id="next-button">NEXT</button>
+    </div>
+
+    <script>
+      let dialogues = [
+        "But why did I receive those recommendations in my inbox?",
+        "It was my first time visiting The Fold Line. \nI didn't even subscribe to their newsletter.",
+        "Waterwolf's new AI model is completely new to me. I remember it was introduced just a week ago.",
+        "And I don't know how to feel about the restaurant recommendations in my Hearts2Heards feed.",
+        "Maybe I'm overthinking...",
+      ];
+
+      let dialogueIndex = 0;
+
+      let dialogueText = document.getElementById("dialogue-text");
+      let nextButton = document.getElementById("next-button");
+
+      nextButton.addEventListener("click", function () {
+        if (dialogueIndex < dialogues.length - 1) {
+          dialogueIndex++;
+          dialogueText.textContent = dialogues[dialogueIndex];
+
+          if (dialogueIndex === dialogues.length - 1) {
+            nextButton.textContent = "CONTINUE →";
+          }
+        } else {
+          window.location.href = "data_collection.html";
+        }
+      });
+    </script>
+  </body>
+</html>

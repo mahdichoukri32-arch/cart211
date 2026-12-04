@@ -27,6 +27,7 @@
 
     <!--External Stylesheet-->
     <link rel="Stylesheet" href="style(3).css" />
+    <link rel="Stylesheet" href="responsive.css" />
 
     <!--The new Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +38,7 @@
     />
   </head>
   <body>
+    <div class="computer-background" id="computer-background"></div>
     <div class="dialogue">
       <p id="dialogue-text">
         I've eaten well today. I'm ready to get back to work.
@@ -60,6 +62,7 @@
 
       let dialogueText = document.getElementById("dialogue-text");
       let nextButton = document.getElementById("next-button");
+      let Computer = document.getElementById("computer-background");
       let Broswer = document.getElementById("search-engine");
       let OpenAppButton = document.getElementById("pixel-button");
 
@@ -69,7 +72,7 @@
           dialogueText.textContent = dialogues[dialogueIndex];
           // Show the smartphone home page
           if (dialogueIndex === 1) {
-            document.body.style.backgroundImage =
+            Computer.style.backgroundImage =
               'url("image/Computer_Home_Page.png")';
           }
         }

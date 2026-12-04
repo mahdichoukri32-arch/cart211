@@ -1,0 +1,203 @@
+@media screen and (max-width: 768px) {
+  /* Smartphone */
+  .smartphone-background,
+  .delivery-background {
+    background-size: auto 70%;
+    background-position: calc(50% + 2.5vh) center;
+  }
+  .dialogue {
+    width: 95%;
+  }
+
+  #photo-widget {
+    width: 25vh;
+    height: 15vh;
+    top: 37.5%;
+    left: 50%;
+  }
+
+  /* Delivery */
+
+  #delivery-app {
+    top: 48%;
+    left: 54%;
+    width: 0;
+    height: 0;
+  }
+
+  #pixel-button {
+    display: block;
+    font-size: 18px;
+  }
+
+  #pixel-button:hover,
+  #pixel-button:active {
+    background-color: rgb(0, 255, 213);
+    color: rgb(255, 0, 119);
+    box-shadow: 5px 5px 0 rgb(216, 2, 102);
+  }
+
+  #delivery-home {
+    flex-direction: column;
+    z-index: 1;
+  }
+
+  #delivery-home,
+  .delivery-content {
+    top: 29%;
+    left: 50%;
+    width: 30vh;
+    height: 47vh;
+    max-width: 90%;
+  }
+
+  .delivery-content {
+    height: 48vh;
+  }
+
+  #restaurant-image {
+    width: 100%;
+    height: auto;
+  }
+
+  #choices {
+    top: auto;
+    bottom: 15px;
+    width: 90%;
+    gap: 8px;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .dialogue.game-prompt {
+    padding-bottom: 85px;
+  }
+
+  #order-button,
+  #save-button {
+    font-size: 16px;
+    width: 48%;
+    padding: 8px;
+  }
+
+  /*Computer*/
+
+  .computer-background {
+    background-size: contain;
+  }
+
+  #search-engine {
+    top: 57%;
+    left: 55.5%;
+    width: 0;
+    height: 0;
+  }
+
+  #search-engine #pixel-button {
+    display: block;
+    font-size: 18px;
+  }
+
+  /* Search Engine*/
+
+  .search-background {
+    background-size: contain;
+  }
+
+  .broswer-content,
+  .page {
+    top: 39.8%;
+    left: 50%;
+    width: 58%;
+    height: 19.2%;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .results-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .design img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  #browser-home {
+    gap: 5px;
+  }
+
+  #browser-home img {
+    width: 40px;
+    height: 40px;
+  }
+
+  #browser-home h1 {
+    font-size: 24px;
+  }
+
+  #browser-home h1 {
+    font-size: 20px;
+  }
+
+  #browser-home {
+    gap: 3px;
+  }
+
+  #browser-home p {
+    margin: 4px 0;
+  }
+
+  #search-start {
+    font-size: 16px;
+  }
+
+  .dialogue.game-prompt {
+    padding-bottom: 100px;
+  }
+
+  #choices {
+    position: fixed;
+    top: auto;
+    bottom: 15px;
+    width: 88%;
+    gap: 8px;
+    z-index: 5;
+  }
+
+  #ai-button,
+  #open-button {
+    width: 50%;
+    font-size: 16px;
+  }
+
+  .notification {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 20%;
+    width: 55%;
+    box-sizing: border-box;
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .notification h1 {
+    font-size: 16px;
+  }
+
+  .notification p {
+    margin: 6px 0;
+  }
+
+  #open-mail {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+}
+
+/* @media (hover: none){
+
+} */

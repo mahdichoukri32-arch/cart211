@@ -27,6 +27,7 @@
 
     <!--External Stylesheet-->
     <link rel="Stylesheet" href="style(2).css" />
+    <link rel="Stylesheet" href="responsive.css" />
 
     <!--The new Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,12 +38,13 @@
     />
   </head>
   <body>
+    <div class="delivery-background"></div>
     <!--Delivery app interface-->
     <div id="delivery-home">
       <h1>Crave it</h1>
 
       <p>Would you like to order in?</p>
-      <button id="restaurant">RESTAURANT LIST</button>
+      <button id="restaurant-button">RESTAURANT LIST</button>
     </div>
 
     <div class="delivery-content">
@@ -121,12 +123,20 @@
 
       const dialogueText = document.getElementById("dialogue-text");
       const deliveryHome = document.getElementById("delivery-home");
+      const deliveryContent = document.querySelector(".delivery-content");
       const nextButton = document.getElementById("next-button");
+      const RestaurantButton = document.getElementById("restaurant-button");
       const choices = document.getElementById("choices");
 
       if (dialogueIndex === 0) {
         deliveryHome.style.display = "flex";
+        deliveryContent.style.display = "none";
       }
+
+      RestaurantButton.addEventListener("click", function () {
+        deliveryHome.style.display = "none";
+        deliveryContent.style.display = "flex";
+      });
 
       nextButton.addEventListener("click", function () {
         if (nextButton.textContent === "CONTINUE →") {
@@ -138,9 +148,11 @@
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
           deliveryHome.style.display = "none";
+          deliveryContent.style.display = "flex";
         }
         if (dialogueIndex === dialogues.length - 1) {
           nextButton.style.display = "none";
+
           choices.style.display = "flex";
           document.querySelector(".dialogue").classList.add("game-prompt");
           deliveryHome.style.display = "none";

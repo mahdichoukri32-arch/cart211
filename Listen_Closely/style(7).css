@@ -27,6 +27,7 @@ body {
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
   color: rgb(255, 0, 81);
+  font-size: 15px;
   font-family: "Tiny5", serif;
 }
 

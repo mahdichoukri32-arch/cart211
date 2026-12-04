@@ -1,14 +1,23 @@
 body {
-  background-image: url("image/Computer_Browser.png");
   background-color: #000;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover; /* contain */
+  margin: 0;
   width: 100%;
   height: 100vh;
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
+}
+
+.search-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image: url("image/Computer_Browser.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  image-rendering: pixelated;
 }
 
 /* Scrollable restaurant list*/

@@ -1,15 +1,26 @@
 /* Main page background*/
 body {
-  background-image: url("image/Smartphone_Delivery_App.png");
   background-color: #000;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover; /* contain */
+
+  margin: 0;
+
   width: 100%;
   height: 100vh;
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
+}
+
+.delivery-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image: url("image/Smartphone_Delivery_App.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover; /* contain */
+  image-rendering: pixelated;
 }
 
 #delivery-home {
@@ -20,6 +31,14 @@ body {
   width: 30%;
   padding: 10px;
   box-sizing: border-box;
+
+  height: 68vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 2;
 
   background-color: rgb(1, 11, 19);
   border: 2px solid rgb(0, 0, 0);
@@ -112,6 +131,7 @@ body {
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
   color: rgb(255, 0, 81);
+  font-size: 15px;
   font-family: "Tiny5", serif;
 }
 
@@ -130,6 +150,7 @@ body {
   background-color: rgb(255, 0, 119);
   border-color: rgb(216, 2, 102);
   color: rgb(77, 255, 237);
+  font-size: 20px;
   text-align: center;
 }
 
@@ -206,7 +227,7 @@ body {
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
-  /*Cursor*/
+  /* Cursor */
   cursor: pointer;
 }
 

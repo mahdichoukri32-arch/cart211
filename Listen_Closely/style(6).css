@@ -108,8 +108,6 @@ body {
   display: flex;
   flex-direction: column;
 
-  /* flex: 1; */
-
   background-color: #163b49;
 }
 
@@ -173,6 +171,41 @@ body {
 }
 
 #dialogue-text {
+  white-space: pre-line;
+}
+
+/* Data Collection */
+
+.data-collection .mail-content {
+  background-color: #290029;
+  color: #ff334d;
+}
+
+.data-collection .mail-layout {
+  background-color: #410013;
+  border-color: #ff0022;
+}
+
+.data-collection .mail-list,
+.data-collection .mail-content input {
+  background-color: #410013;
+  color: #ff334d;
+}
+
+.data-collection .mail-list .unread,
+.data-collection .mail-menu h2:first-child {
+  background-color: #900020;
+}
+
+.data-collection .mail-list article {
+  border-color: #ff0022;
+}
+
+.data-collection .mail-content input::placeholder {
+  color: #ff334d;
+}
+
+.mail-text {
   white-space: pre-line;
 }
 

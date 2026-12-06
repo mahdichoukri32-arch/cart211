@@ -123,7 +123,10 @@
 
     <!--Java Script code-->
     <script>
-      const dialogues = [
+      const dataCollection =
+        sessionStorage.getItem("dataCollection") === "true";
+
+      let dialogues = [
         "Oh, a new notification what this is ?",
         "Two new emails? Let me see.",
         "That's strange... I don't remember subscribing to either of these",
@@ -147,6 +150,30 @@
 
       const backMail = document.querySelector(".mail-list");
 
+      if (dataCollection === true) {
+        dialogues = [
+          "Okay, that's enough. Even my mailbox is corrupted.",
+          "I have to read these mails.",
+          "They're the reason everything has gone wrong.",
+          "What are they talking about ?!",
+        ];
+        dialogueText.textContent = dialogues[0];
+
+        foldContent.querySelector("h3").textContent =
+          "Your activity has been successfully tracked.";
+
+        aiContent.querySelector("h3").textContent =
+          "Your personal profile is ready.";
+
+        foldContent.querySelector(".mail-text").textContent =
+          "Your activity has been successfully tracked.\n\nWe already know your preferences.\n\nThere is no need to subscribe.";
+
+        aiContent.querySelector(".mail-text").textContent =
+          "Your personal data has helped us improve our AI model.\n\nEvery search, click, and interaction makes our predictions more accurate.\n\nThank you for sharing your information, whether you intended to or not.";
+
+        document.body.classList.add("data-collection");
+      }
+
       nextButton.addEventListener("click", function () {
         if (dialogueIndex < dialogues.length - 1) {
           dialogueIndex++;
@@ -156,7 +183,11 @@
             nextButton.textContent = "CONTINUE →";
           }
         } else {
-          window.location.href = "social_media.html";
+          if (dataCollection === true) {
+            window.location.href = "ending.html";
+          } else {
+            window.location.href = "social_media.html";
+          }
         }
       });
 

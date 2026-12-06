@@ -76,7 +76,7 @@
 
         <h1>Waterworlf</h1>
 
-        <p>What are you searching for today?</p>
+        <p id="new-slogan">What are you searching for today?</p>
 
         <button id="search-start">SEARCH</button>
       </div>
@@ -110,7 +110,7 @@
 
             <!--SECOND RESULT-->
             <!--The Fold Line-->
-            <div class="research">
+            <div class="research" id="fold-line">
               <h3>The Fold Line</h3>
               <p>Dolk Polta, Leopard stripes, what is trending this summer!</p>
               <p class="link">
@@ -135,7 +135,10 @@
               <img src="image/Cursor.png" alt="Eye icon" />
               <h1>Waterwolf AI</h1>
               <article>
-                <p>Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                <p>
+                  Here are the most popular design patterns for summer 2026:
+                  leopard prints, polka dots, and fruit-inspired patterns.
+                </p>
                 <div class="design">
                   <img
                     src="image/leopard_patterns.png"
@@ -148,7 +151,10 @@
                 <div class="design">
                   <img src="image/fruits-patterns.png" alt="fruits_patterns" />
                 </div>
-                <p>Xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+                <p>
+                  I hope these suggestions inspire your next design project.
+                  Feel free to ask me for more ideas!
+                </p>
               </article>
             </div>
           </div>
@@ -200,13 +206,22 @@
       const dialogueText = document.getElementById("dialogue-text");
       const nextButton = document.getElementById("next-button");
       const choices = document.getElementById("choices");
+
       const browserHome = document.getElementById("browser-home");
       const browserContent = document.querySelector(".broswer-content");
+
+      const Slogan = document.getElementById("new-slogan");
+
       const searchResults = document.getElementById("search-results");
       const searchStart = document.getElementById("search-start");
       const searchDesign = document.querySelector(".page");
+      const searchList = document.querySelector(".research-list");
+
+      const foldLine = document.getElementById("fold-line");
       const aiPage = document.getElementById("ai-page");
       const notification = document.querySelector(".notification");
+      const aiDescriptions = aiPage.querySelectorAll("p");
+      const descriptions = searchDesign.querySelectorAll(".design p");
 
       if (dataCollection === true) {
         dialogues = [
@@ -215,6 +230,29 @@
           "I have to check that !",
           "Would you like AI to help you?",
         ];
+
+        dialogueText.textContent = dialogues[0];
+
+        searchList.prepend(foldLine);
+
+        foldLine.querySelector("p").textContent =
+          "We know the design that you need! Come to visit us!";
+
+        Slogan.textContent = "What do we need from you today?";
+
+        descriptions[0].textContent =
+          "Based on your recent activity, we already know what you need.";
+
+        descriptions[1].textContent =
+          "You don't need to search anymore. We know your preferences.";
+
+        descriptions[2].textContent = "Why do you keep searching?";
+
+        aiDescriptions[0].textContent =
+          "Based on your recent activity, we already know what you need.";
+
+        aiDescriptions[1].textContent =
+          "You don't need to search anymore. We know your preferences.";
       }
 
       nextButton.addEventListener("click", function () {
@@ -233,8 +271,13 @@
       const openButton = document.getElementById("open-button");
 
       aiButton.addEventListener("click", function () {
-        dialogueText.textContent =
-          "Let's see what the AI chatbot has to say about this website. \nApparently, the most popular patterns this year are polka dots, leopard prints, and fruit patterns.";
+        if (dataCollection === true) {
+          dialogueText.textContent =
+            "Wait... How does this AI know so much about my work?";
+        } else {
+          dialogueText.textContent =
+            "Let's see what the AI chatbot has to say about this website. \nApparently, the most popular patterns this year are polka dots, leopard prints, and fruit patterns.";
+        }
         choices.style.display = "none";
         aiPage.style.display = "block";
         notification.style.display = "block";
@@ -242,8 +285,13 @@
       });
 
       openButton.addEventListener("click", function () {
-        dialogueText.textContent =
-          "Yeah, I'll check it myself. \nI can see that polka dots are trending, especially in blue and brown colour palettes. \nNext, animal prints like leopard and fruit patterns seem to be making a comeback.";
+        if (dataCollection === true) {
+          dialogueText.textContent =
+            "Wait... How does this website know so much about my work?";
+        } else {
+          dialogueText.textContent =
+            "Yeah, I'll check it myself. \nI can see that polka dots are trending, especially in blue and brown colour palettes. \nNext, animal prints like leopard and fruit patterns seem to be making a comeback.";
+        }
         choices.style.display = "none";
         searchDesign.style.display = "block";
         browserContent.style.display = "none";

@@ -27,6 +27,7 @@
 
     <!--External Stylesheet-->
     <link rel="Stylesheet" href="style(5).css" />
+    <link rel="Stylesheet" href="responsive.css" />
 
     <!--The new Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +38,8 @@
     />
   </head>
   <body>
+    <div class="social-media-background" id="social-media-background"></div>
+
     <!--Delivery app interface-->
 
     <div class="social-media">
@@ -47,7 +50,7 @@
 
       <!--Restaurant listings-->
       <div class="social-list">
-        <div class="social">
+        <div class="social" id="dog_product">
           <!--Pizzabolic-->
           <h3>New Friends!!</h3>
           <img
@@ -63,7 +66,7 @@
         </div>
 
         <!--Sichuan-->
-        <div class="social">
+        <div class="social" id="pizza_ad">
           <img id="social-image" src="image/pizza.png" alt="orange-chicken" />
           <h3>Pizzabolic ✔︎</h3>
           <p>Two large pizza and a bucket of 6 wings for 10 $ every XXX 🍕!</p>
@@ -71,7 +74,7 @@
         </div>
 
         <!--December-->
-        <div class="social">
+        <div class="social" id="coffee_ad">
           <h3>Coffee Break</h3>
           <img id="social-image" src="image/best-coffee.png" alt="coffee" />
           <p>
@@ -82,7 +85,7 @@
         </div>
 
         <!--Out-In-->
-        <div class="social">
+        <div class="social" id="burger_ad">
           <h3>Out-In</h3>
           <img
             id="social-image"
@@ -98,7 +101,7 @@
         </div>
 
         <!--Data collect-->
-        <div class="social">
+        <div class="social" id="question">
           <h3>Question ? 🧐</h3>
           <p>
             Don't yall realize we get our social media and even other plateform
@@ -107,14 +110,6 @@
           </p>
           <p class="likes">♡ 10 likes</p>
         </div>
-
-        <!--Out In
-        <div class="restaurant">
-          <h3>Out-In</h3>
-          <p class="description">
-            Out-In has been founded in XXXX. It's classic burger gourmet from
-            XXXX. The burger are as open as the clien tummy to new horizion.
-          </p>-->
       </div>
     </div>
 
@@ -127,7 +122,10 @@
     </div>
 
     <script>
-      const dialogues = [
+      const dialogueText = document.getElementById("dialogue-text");
+      const nextButton = document.getElementById("next-button");
+
+      let dialogues = [
         "Let's take a break and check my Hearts2Heards.",
         "Those are such cute puppies !!",
         "Now there is an interesting promotion. \nIt seems it's for the month. They are generous!!",
@@ -140,8 +138,60 @@
 
       let dialogueIndex = 0;
 
-      const dialogueText = document.getElementById("dialogue-text");
-      const nextButton = document.getElementById("next-button");
+      const dataCollection =
+        sessionStorage.getItem("dataCollection") === "true";
+
+      const Delete = document.getElementById("question");
+
+      const outIn = document.getElementById("burger_ad");
+
+      const Pizza = document.getElementById("pizza_ad");
+
+      const Dog = document.getElementById("dog_product");
+
+      const Coffee = document.getElementById("coffee_ad");
+
+      if (dataCollection === true) {
+        dialogues = [
+          "EH!? Even the visual of my social media changed it.",
+          "What happened to my likes, they turn to those weird eyes.",
+          "The advertisement turn so weirdly...",
+          "They don't hide they want to selling",
+          "Look, they wrote : I want your money.",
+          "What a bad joke if it's one...",
+          "Why the others post turn to ad? Charlie never wrote that before !?",
+          "Oh the last post, it was asking a question around this situation.",
+          "It's gone... I remember been there just a minute ago.",
+          "I have to check my computer",
+        ];
+
+        dialogueText.textContent = dialogues[0];
+
+        Dog.querySelector("p").textContent =
+          "You can resist the cuteness of pupies, isn't it? So why not adopt them! Call the (418) 614-1607";
+
+        Pizza.querySelector("p").textContent =
+          "Your pizza are still waiting for you! Don't let them down! We want your money!";
+
+        Coffee.querySelector("p").textContent =
+          "The season is alway good to have delicious caramel latte in December café!! Check our new products in our application : December café.";
+
+        outIn.querySelector("p").textContent =
+          "You're not hungry? We'll make you hungry. Discover our burgers offer in Crave it - For you !";
+
+        document.body.classList.add("data-collection");
+
+        const likes = document.querySelectorAll(".likes");
+
+        for (let i = 0; i < likes.length; i++) {
+          likes[i].innerHTML = likes[i].textContent
+            .replace(
+              "♡",
+              '<img class="eye-price" src="image/Cursor.png" alt="eyes">',
+            )
+            .replace("likes", "views");
+        }
+      }
 
       if (dialogueIndex === 0) {
       }
@@ -151,11 +201,19 @@
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
 
+          if (dialogueIndex === 8 && dataCollection === true) {
+            Delete.style.display = "none";
+          }
+
           if (dialogueIndex === dialogues.length - 1) {
             nextButton.textContent = "CONTINUE →";
           }
         } else {
-          window.location.href = "talk_to_yourself.html";
+          if (dataCollection === false) {
+            window.location.href = "talk_to_yourself.html";
+          } else {
+            window.location.href = "data_collection_computer.html";
+          }
         }
       });
     </script>

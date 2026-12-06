@@ -27,6 +27,7 @@
 
     <!--External Stylesheet-->
     <link rel="Stylesheet" href="style(7).css" />
+    <link rel="Stylesheet" href="responsive.css" />
 
     <!--The new Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +38,8 @@
     />
   </head>
   <body>
+    <div class="mind-background" id="mind-background"></div>
+
     <div class="dialogue">
       <p id="dialogue-text">
         But why did I receive those recommendations in my inbox?
@@ -68,7 +71,7 @@
             nextButton.textContent = "CONTINUE →";
           }
         } else {
-          window.location.href = "data_collection.html";
+          window.location.href = "data_collection_phone.html";
         }
       });
     </script>

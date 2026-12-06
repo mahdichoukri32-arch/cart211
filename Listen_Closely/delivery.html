@@ -74,7 +74,7 @@
         </div>
 
         <!--Out-In-->
-        <div class="restaurant">
+        <div class="restaurant" id="out-in">
           <h3>Out-In</h3>
           <img
             id="restaurant-image"
@@ -84,14 +84,6 @@
           <p>Two burgers and nuggets — $13!</p>
           <p class="limited-offer">Offer will end in 30 minutes !!!</p>
         </div>
-
-        <!--Out In
-        <div class="restaurant">
-          <h3>Out-In</h3>
-          <p class="description">
-            Out-In has been founded in XXXX. It's classic burger gourmet from
-            XXXX. The burger are as open as the clien tummy to new horizion.
-          </p>-->
       </div>
     </div>
 
@@ -112,7 +104,10 @@
     </div>
 
     <script>
-      const dialogues = [
+      const dataCollection =
+        sessionStorage.getItem("dataCollection") === "true";
+
+      let dialogues = [
         "Let's see what's nearby.",
         "Pizzabolic... I could really go for a good slice, but not today.",
         "Chinese takeout? I don't really like the orange chicken from this place.",
@@ -121,15 +116,64 @@
 
       let dialogueIndex = 0;
 
+      let priceRevealed = false;
+
       const dialogueText = document.getElementById("dialogue-text");
       const deliveryHome = document.getElementById("delivery-home");
       const deliveryContent = document.querySelector(".delivery-content");
       const nextButton = document.getElementById("next-button");
       const RestaurantButton = document.getElementById("restaurant-button");
       const choices = document.getElementById("choices");
+      const restaurantList = document.querySelector(".restaurant-list");
+      const outIn = document.getElementById("out-in");
+
+      restaurantList.prepend(outIn);
+
+      if (dataCollection === true) {
+        dialogues = [
+          "Wait... I don't remember the app to have this name !?",
+          "Wait... Why is Out-In the first recommendation?",
+          "And now they're offering me free delivery?",
+          "Let me take a closer look at this restaurant.",
+          "Wait... What kind of currency is that?",
+          "Am I paying with my money or something else ?",
+          "I wonder if Hearts2Heards is doing the same thing.",
+          "Let me check.",
+        ];
+
+        dialogueText.textContent = dialogues[0];
+
+        deliveryHome.querySelector("h1").textContent = "Crave It - For You";
+
+        outIn.querySelector("p").textContent =
+          "Your favourite burgers are waiting for you!";
+
+        outIn.querySelector(".limited-offer").textContent =
+          "Exclusive offer - $0 delivery fee!";
+
+        outIn.addEventListener("click", function () {
+          priceRevealed = true;
+          outIn.querySelector("p").innerHTML =
+            'Tow burgers and nuggets - 130 <img class="eye-price" src="image/Cursor.png" alt="eyes">';
+
+          outIn.querySelector(".limited-offer").innerHTML =
+            'Delivery - 0 <img class="eye-price" src="image/Cursor.png" alt="eyes">';
+
+          if (dialogueIndex === dialogues.length - 1) {
+            nextButton.textContent = "CONTINUE →";
+            nextButton.style.display = "block";
+          }
+        });
+
+        nextButton.textContent = "NEXT";
+        nextButton.style.display = "block";
+
+        document.body.classList.add("data-collection");
+      }
 
       if (dialogueIndex === 0) {
         deliveryHome.style.display = "flex";
+
         deliveryContent.style.display = "none";
       }
 
@@ -140,7 +184,11 @@
 
       nextButton.addEventListener("click", function () {
         if (nextButton.textContent === "CONTINUE →") {
-          window.location.href = "computer.html";
+          if (dataCollection === true) {
+            window.location.href = "social_media.html";
+          } else {
+            window.location.href = "computer.html";
+          }
           return;
         }
 
@@ -150,12 +198,22 @@
           deliveryHome.style.display = "none";
           deliveryContent.style.display = "flex";
         }
-        if (dialogueIndex === dialogues.length - 1) {
+        if (
+          dialogueIndex === dialogues.length - 1 &&
+          dataCollection === false
+        ) {
           nextButton.style.display = "none";
 
           choices.style.display = "flex";
           document.querySelector(".dialogue").classList.add("game-prompt");
           deliveryHome.style.display = "none";
+        }
+        if (dialogueIndex === dialogues.length - 1 && dataCollection === true) {
+          if (priceRevealed === true) {
+            nextButton.textContent = "CONTINUE →";
+          } else {
+            nextButton.style.display = "none";
+          }
         }
       });
 

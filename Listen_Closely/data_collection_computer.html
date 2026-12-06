@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+
+    <!--Meta Description for my website-->
+    <meta
+      name="Description"
+      content="Explore the visual game, Listen closely"
+    />
+
+    <!--Open Graph for Social Sharing-->
+    <meta property="og:title" content="Home Page" />
+    <meta
+      property="og:Description"
+      content="Explore the visual game, Listen closely"
+    />
+
+    <!--Author and Copyright-->
+    <meta name="author" content="Mariam-Choukri Mahdi" />
+    <meta
+      name="copyrith"
+      content="Mariam-Choukri Mahdi, student project, 2026"
+    />
+
+    <!--External Stylesheet-->
+    <link rel="Stylesheet" href="style(9).css" />
+    <link rel="Stylesheet" href="responsive.css" />
+
+    <!--The new Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="Stylesheet"
+    />
+  </head>
+  <body>
+    <div class="computer-background" id="computer-background"></div>
+    <div class="dialogue">
+      <p id="dialogue-text">
+        I don't know, it look like a virus is taking over everything that I
+        know.
+      </p>
+
+      <button id="next-button">NEXT</button>
+    </div>
+
+    <div id="search-engine">
+      <button id="pixel-button" class="pixel-button">OPEN BROWSER</button>
+    </div>
+
+    <script>
+      let dialogues = [
+        "I don't know, it look like a virus is taking over everything that I know.",
+        "My computer itself looks fine. It hasn't changed like my phone has.",
+        "Let me open the browser. I want to see if anything has changed.",
+      ];
+
+      let dialogueIndex = 0;
+
+      let dialogueText = document.getElementById("dialogue-text");
+      let nextButton = document.getElementById("next-button");
+      let Computer = document.getElementById("computer-background");
+      let Broswer = document.getElementById("search-engine");
+      let OpenAppButton = document.getElementById("pixel-button");
+
+      nextButton.addEventListener("click", function () {
+        if (dialogueIndex < dialogues.length - 1) {
+          dialogueIndex++;
+          dialogueText.textContent = dialogues[dialogueIndex];
+
+          if (dialogueIndex === dialogues.length - 1) {
+            nextButton.style.display = "none";
+            Broswer.style.display = "block";
+          }
+        }
+      });
+      OpenAppButton.addEventListener("click", function () {
+        window.location.href = "search_engine.html";
+      });
+    </script>
+  </body>
+</html>

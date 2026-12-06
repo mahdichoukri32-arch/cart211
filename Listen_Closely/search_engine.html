@@ -185,7 +185,10 @@
 
     <!--Java Script code-->
     <script>
-      const dialogues = [
+      const dataCollection =
+        sessionStorage.getItem("dataCollection") === "true";
+
+      let dialogues = [
         "Okay, what was I looking for again? Let me open the search engine.",
         "What are the most popular design patterns this summer?",
         "Oh! This website, The Fold Line, seems legitimate, but I want to make sure.",
@@ -204,6 +207,15 @@
       const searchDesign = document.querySelector(".page");
       const aiPage = document.getElementById("ai-page");
       const notification = document.querySelector(".notification");
+
+      if (dataCollection === true) {
+        dialogues = [
+          "Okay it's not funny what happend to Waterwolf?",
+          "The Fold Line was never placed like that",
+          "I have to check that !",
+          "Would you like AI to help you?",
+        ];
+      }
 
       nextButton.addEventListener("click", function () {
         if (dialogueIndex < dialogues.length - 1) {

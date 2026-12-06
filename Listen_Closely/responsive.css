@@ -237,8 +237,24 @@
   }
 
   #open-mail {
+    font-size: 18px;
+    padding: 10px 15px;
+    min-height: 44px;
+  }
+
+  .search-background ~ .broswer-content ~ .notification {
+    position: fixed;
+    width: 80%;
+    max-width: 320px;
+    padding: 12px;
     font-size: 14px;
-    padding: 4px 8px;
+    bottom: auto;
+    right: auto;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    z-index: 10;
   }
 
   /* E-mail */
@@ -407,8 +423,21 @@
     top: 42.2%;
     width: 24%;
     height: 15.5%;
-    /* 
-    border: 2px solid red;
-    background-color: rgba(255, 0, 0, 0.3); */
+  }
+
+  #ending-title {
+    top: 27%;
+    left: 53%;
+    width: 95%;
+  }
+
+  #ending-title h1 {
+    font-size: 28px;
+    margin: 0;
+  }
+
+  #ending-title h2 {
+    font-size: 16px;
+    margin: 5px 0;
   }
 }

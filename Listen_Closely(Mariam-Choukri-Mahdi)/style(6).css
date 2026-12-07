@@ -65,13 +65,13 @@ to explore the mailbox within the computer screen. */
 .mail-content {
   /* Position and horizontal alignment */
   position: absolute;
-  top: 10%;
+  top: 9%;
   left: 50%;
   transform: translateX(-50%);
 
   /* Interface dimensions */
-  width: 57.8%;
-  height: 76%;
+  width: 58%;
+  height: 76.5%;
 
   /* Internal spacing */
   padding: 16px;
@@ -419,12 +419,9 @@ and return to the original list of messages.
 Its appearance maintains the visual identity of the game. */
 
 .back-button {
-  /* Position and horizontal alignment */
-
-  position: absolute;
-  left: 35%;
-  top: 45%;
-  transform: translateX(-50%);
+  /* Position the button below the email content */
+  position: static;
+  margin-top: 20px;
 
   /* Font and text appearance */
 

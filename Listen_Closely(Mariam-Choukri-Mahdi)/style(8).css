@@ -54,8 +54,8 @@ The original dimensions and position are maintained. */
 
   /* Widget dimensions */
 
-  width: 420px;
-  height: 220px;
+  width: 38vh;
+  height: 20vh;
 
   /* Position the photograph over the smartphone illustration */
 
@@ -84,15 +84,16 @@ to simulate receiving a message from the delivery application. */
   /* Position the notification over the smartphone screen */
 
   position: absolute;
-  top: 28%;
+  top: 30%;
   left: 48%;
   transform: translate(-50%, -50%);
 
   /* Dimensions and spacing */
 
-  width: 400px;
-  height: 140px;
-  padding: 15px;
+  width: 38vh;
+  height: auto;
+  min-height: 140px;
+  padding: 12px 12px 40px;
 
   /* Display the notification above the personal photograph */
 
@@ -112,7 +113,7 @@ to simulate receiving a message from the delivery application. */
 /* Distinguish the promotional title from the notification text */
 
 .notification h1 {
-  font-size: 22px;
+  font-size: 20px;
   margin: 0;
 }
 

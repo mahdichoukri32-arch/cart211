@@ -52,7 +52,7 @@ Flexbox centers the title, description and restaurant button. */
 
   /* Arrange and center the content vertically */
 
-  height: 70vh;
+  height: 65vh;
   display: flex;
   flex-direction: column;
   justify-content: center;

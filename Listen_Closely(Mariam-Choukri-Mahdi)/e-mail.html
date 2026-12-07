@@ -311,7 +311,12 @@
         foldContent.style.display = "block";
 
         // Display the character's reaction
-        dialogueText.textContent = "Wait... They've been tracking me?";
+        if (dataCollection === true) {
+          dialogueText.textContent = "Wait... They've been tracking me?";
+        } else {
+          dialogueText.textContent =
+            "What a coincidence! That's exactly what I was looking for.";
+        }
       });
 
       /* OPEN THE WATERWOLF AI EMAIL:
@@ -323,8 +328,13 @@
         aiContent.style.display = "block";
 
         // Display the character's reaction
-        dialogueText.textContent =
-          "So they've been using my personal data all this time?";
+        if (dataCollection === true) {
+          dialogueText.textContent =
+            "So they've been using my personal data all this time?";
+        } else {
+          dialogueText.textContent =
+            "What a coincidence! That's exactly what I was looking for.";
+        }
       });
 
       /* RETURN TO INBOX:

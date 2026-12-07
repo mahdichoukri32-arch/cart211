@@ -318,6 +318,27 @@ on smaller screens. */
     min-height: 44px;
   }
 
+  /* DATA COLLECTION PHONE NOTIFICATION:
+Keep the notification centred over the smartphone
+and adapt its height to the promotional message. */
+
+  .smartphone-background ~ .notification {
+    top: 30%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+
+    width: 25vh;
+    height: auto;
+    min-height: 0;
+    padding: 10px 10px 40px;
+  }
+
+  .notification #pixel-button {
+    bottom: 8px;
+  }
+
   /* SEARCH ENGINE NOTIFICATION:
   The general sibling selectors specifically target
   the notification following the search engine interface.

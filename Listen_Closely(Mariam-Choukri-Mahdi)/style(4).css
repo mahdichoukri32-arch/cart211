@@ -542,7 +542,6 @@ distinguishes it from the original search results. */
 
   /* Layout and text alignment */
 
-  flex: 4;
   min-width: 0;
   text-align: center;
 
@@ -565,6 +564,8 @@ distinguishes it from the original search results. */
 /* AI CONTAINER:
 Flexbox centers the AI interface within the results layout. */
 .ai-title {
+  flex: 4;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;

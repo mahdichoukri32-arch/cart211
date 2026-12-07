@@ -43,16 +43,16 @@ Flexbox centers the title, description and restaurant button. */
   /* Position and dimensions */
 
   position: absolute;
-  top: 20%;
+  top: 17.5%;
   left: 48%;
   transform: translate(-50%);
-  width: 30%;
+  width: 45vh;
   padding: 10px;
   box-sizing: border-box;
 
   /* Arrange and center the content vertically */
 
-  height: 68vh;
+  height: 70vh;
   display: flex;
   flex-direction: column;
   justify-content: center;

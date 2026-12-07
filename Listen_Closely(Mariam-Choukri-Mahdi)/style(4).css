@@ -597,8 +597,7 @@ and introduce the next scene of the visual novel. */
   /* Position the notification over the computer screen */
   position: fixed;
   bottom: 19%;
-  left: 65%;
-
+  right: 22%;
   /* Dimensions and spacing */
   width: 250px;
   padding: 10px;

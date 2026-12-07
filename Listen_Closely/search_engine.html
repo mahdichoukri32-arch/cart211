@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,18 +38,26 @@
     />
   </head>
   <body>
+    <!-- Background illustration representing the computer browser -->
     <div class="search-background" id="search-background"></div>
 
-    <!-- Website_Format -->
+    <!-- THE FOLD LINE WEBSITE:
+    This fictional website presents different design trends.
+    Each design contains a title, an illustration and a description.
+    The website remains hidden until the player chooses to open it. -->
     <div class="page">
       <h1>The Fold line</h1>
       <article>
         <h2>Design Ideas</h2>
+
+        <!-- First design recommendation: animal patterns -->
         <div class="design">
           <h3>Animals Patterns</h3>
           <img src="image/leopard_patterns.png" alt="leopard_patterns" />
           <p>Leopard patterns are getting back!</p>
         </div>
+
+        <!-- Second design recommendation: polka dots -->
         <div class="design">
           <h3>Dolka Polt</h3>
           <img src="image/dolka.png" alt="polka_patterns" />
@@ -58,6 +66,8 @@
             trendy!
           </p>
         </div>
+
+        <!-- Third design recommendation: fruit patterns -->
         <div class="design">
           <h3>Fruits Patterns</h3>
           <img src="image/fruits-patterns.png" alt="fruits_patterns" />
@@ -69,38 +79,52 @@
       </article>
     </div>
 
+    <!-- BROWSER INTERFACE:
+    This container groups the search engine's home screen,
+    the search results and the AI-generated recommendations.
+    JavaScript controls which elements are displayed. -->
+
     <div class="broswer-content">
-      <!-- SCREEN 1: WATERWOLF HOME -->
+      <!-- SCREEN 1: WATERWOLF HOME
+      Introduce the fictional search engine through its logo,
+      slogan and interactive SEARCH button. -->
       <div id="browser-home">
         <img src="image/Waterwolf.png" alt="Waterworlf logo" />
 
         <h1>Waterworlf</h1>
 
+        <!-- The slogan changes during the data collection phase -->
         <p id="new-slogan">What are you searching for today?</p>
 
         <button id="search-start">SEARCH</button>
       </div>
 
-      <!-- SCREEN 2: SEARCH RESULTS -->
+      <!-- SCREEN 2: SEARCH RESULTS
+      Recreate the appearance of a search engine by displaying
+      a search query, website recommendations and an AI interface. -->
 
       <div id="search-results">
-        <!--Waterwolf search engine-->
-
         <h2>Waterwolf</h2>
 
+        <!-- Encourage the player to explore the search results -->
         <p class="scroll-hint">SCROLL ↓</p>
 
+        <!-- Simulate a search bar with a predefined research query -->
         <div class="search-bar">
           <span>Popular design patterns summer 2026</span>
           <span>⌕</span>
         </div>
 
+        <!-- Group the search results and the AI interface -->
         <div class="results-layout">
-          <!--Research listings-->
+          <!-- RESEARCH LIST:
+          Each research element represents a search result.
+          The titles, descriptions and URLs simulate
+          the appearance of real website recommendations. -->
+
           <div class="research-list">
-            <!--FIRST RESULT-->
+            <!-- First search result: Esthétique -->
             <div class="research">
-              <!--Esthétique-->
               <h3>Esthétique</h3>
               <p class="link">
                 https://www.esthétique.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
@@ -108,8 +132,11 @@
               The Top 10 patterns design, you must know for the years XXXX
             </div>
 
-            <!--SECOND RESULT-->
-            <!--The Fold Line-->
+            <!-- SECOND SEARCH RESULT:
+            The specific ID allows JavaScript to modify The Fold Line
+            and move it to the top of the search results
+            during the data collection phase. -->
+
             <div class="research" id="fold-line">
               <h3>The Fold Line</h3>
               <p>Dolk Polta, Leopard stripes, what is trending this summer!</p>
@@ -118,8 +145,8 @@
               </p>
             </div>
 
-            <!--THIRD RESULT-->
-            <!--Alexandra Query-->
+            <!-- Third search result: Alexandra Query -->
+
             <div class="research">
               <h3>Alexandra Query</h3>
               <p>The XXXX Trends To Look up for this season</p>
@@ -129,28 +156,41 @@
             </div>
           </div>
           <!-- END OF RESEARCH LIST -->
-          <!-- AI_Format -->
+
+          <!-- WATERWOLF AI:
+          This interface simulates an AI assistant that summarizes
+          the research results. It presents the same design patterns
+          as The Fold Line but provides an alternative way
+          for the player to access the information. -->
+
           <div class="ai-title">
             <div id="ai-page">
+              <!-- Reuse the eye icon as the AI assistant's visual identity -->
               <img src="image/Cursor.png" alt="Eye icon" />
+
               <h1>Waterwolf AI</h1>
               <article>
                 <p>
                   Here are the most popular design patterns for summer 2026:
                   leopard prints, polka dots, and fruit-inspired patterns.
                 </p>
+
+                <!-- Illustrations accompanying the AI recommendations -->
                 <div class="design">
                   <img
                     src="image/leopard_patterns.png"
                     alt="leopard_patterns"
                   />
                 </div>
+
                 <div class="design">
                   <img src="image/dolka.png" alt="polka_patterns" />
                 </div>
                 <div class="design">
                   <img src="image/fruits-patterns.png" alt="fruits_patterns" />
                 </div>
+
+                <!-- Closing message from the AI assistant -->
                 <p>
                   I hope these suggestions inspire your next design project.
                   Feel free to ask me for more ideas!
@@ -165,7 +205,10 @@
     </div>
     <!-- END OF BROWSER WINDOW -->
 
-    <!-- Visual novel dialogue box-->
+    <!-- DIALOGUE BOX:
+    Contains the character's thoughts, the NEXT button
+    and an eye icon displayed during the player's choices. -->
+
     <div class="dialogue">
       <img id="game-eye" src="image/Cursor.png" alt="Eye icon" />
 
@@ -173,15 +216,22 @@
         Okay, what was I looking for again? Let me open the search engine.
       </p>
 
-      <!--Character's thoughts and NEXT button-->
       <button id="next-button">NEXT</button>
     </div>
 
-    <!--Character's thoughts and NEXT button-->
+    <!-- PLAYER CHOICES:
+    The player can either consult the AI assistant
+    or explore the original website independently.
+    Both options allow the main narrative to continue. -->
+
     <div id="choices">
       <button id="ai-button">LISTEN TO THE AI</button>
       <button id="open-button">OPEN THE LINK</button>
     </div>
+
+    <!-- EMAIL NOTIFICATION:
+    The notification appears after the player makes a choice.
+    It introduces the next digital platform in the narrative. -->
 
     <div class="notification">
       <h1>⚬ NEW NOTIFICATION</h1>
@@ -191,8 +241,15 @@
 
     <!--Java Script code-->
     <script>
+      /* GAME PHASE:
+      sessionStorage allows me to reuse the same search engine
+      during both phases of the game. The dialogues, recommendations
+      and visual appearance change depending on the stored value. */
+
       const dataCollection =
         sessionStorage.getItem("dataCollection") === "true";
+
+      // Dialogues for the first visit to the search engine
 
       let dialogues = [
         "Okay, what was I looking for again? Let me open the search engine.",
@@ -201,29 +258,52 @@
         "Would you like AI to help you?",
       ];
 
+      // Start with the first dialogue in the array
+
       let dialogueIndex = 0;
+
+      // Access the dialogue elements and player choices
 
       const dialogueText = document.getElementById("dialogue-text");
       const nextButton = document.getElementById("next-button");
       const choices = document.getElementById("choices");
 
+      // Access the browser interface
+
       const browserHome = document.getElementById("browser-home");
       const browserContent = document.querySelector(".broswer-content");
 
+      // Select the search engine slogan
+
       const Slogan = document.getElementById("new-slogan");
+
+      // Access the search results and website elements
 
       const searchResults = document.getElementById("search-results");
       const searchStart = document.getElementById("search-start");
       const searchDesign = document.querySelector(".page");
       const searchList = document.querySelector(".research-list");
 
+      // Access The Fold Line, the AI interface and the notification
+
       const foldLine = document.getElementById("fold-line");
       const aiPage = document.getElementById("ai-page");
       const notification = document.querySelector(".notification");
+
+      // Select the paragraphs that will change during the second phase
+
       const aiDescriptions = aiPage.querySelectorAll("p");
       const descriptions = searchDesign.querySelectorAll(".design p");
 
+      /* DATA COLLECTION PHASE:
+      During the second visit, the search engine appears to know
+      the character's interests and research preferences.
+      The recommendations become more intrusive, suggesting
+      that the platform is influencing the character's decisions. */
+
       if (dataCollection === true) {
+        // Replace the original dialogue sequence
+
         dialogues = [
           "Okay it's not funny what happend to Waterwolf?",
           "The Fold Line was never placed like that",
@@ -231,14 +311,31 @@
           "Would you like AI to help you?",
         ];
 
+        // Display the first dialogue of the second phase
+
         dialogueText.textContent = dialogues[0];
 
+        // Move The Fold Line to the top of the search results
+
         searchList.prepend(foldLine);
+
+        // Activate the alternative visual appearance through CSS
+
+        document.body.classList.add("data-collection");
+
+        // Replace the original search result description
 
         foldLine.querySelector("p").textContent =
           "We know the design that you need! Come to visit us!";
 
+        // Change the slogan to suggest the collection of personal data
+
         Slogan.textContent = "What do we need from you today?";
+
+        /* PERSONALIZED WEBSITE CONTENT:
+        Replace the original design descriptions with messages
+        suggesting that the website already knows what the
+        character needs without further research. */
 
         descriptions[0].textContent =
           "Based on your recent activity, we already know what you need.";
@@ -248,6 +345,11 @@
 
         descriptions[2].textContent = "Why do you keep searching?";
 
+        /* PERSONALIZED AI RESPONSES:
+        The AI assistant displays similar messages to the website.
+        This creates a connection between the two sources
+        and questions the independence of the information provided. */
+
         aiDescriptions[0].textContent =
           "Based on your recent activity, we already know what you need.";
 
@@ -255,22 +357,40 @@
           "You don't need to search anymore. We know your preferences.";
       }
 
+      /* DIALOGUE AND PLAYER CHOICES:
+      The NEXT button controls the progression of the dialogue.
+      Once the final dialogue is reached, the player must choose
+      between consulting the AI and visiting the original website. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the displayed text
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
         }
+
+        // Reveal the choices at the end of the dialogue sequence
         if (dialogueIndex === dialogues.length - 1) {
           nextButton.style.display = "none";
           choices.style.display = "flex";
+
+          // Apply a different style to distinguish the interactive question
           document.querySelector(".dialogue").classList.add("game-prompt");
         }
       });
 
+      // Access the two buttons associated with the player's choices
       const aiButton = document.getElementById("ai-button");
       const openButton = document.getElementById("open-button");
 
+      /* CHOICE 1: LISTEN TO THE AI
+      The character's reaction depends on the current game phase.
+      During the first visit, the AI provides useful information.
+      During the second visit, its knowledge becomes disturbing. */
+
       aiButton.addEventListener("click", function () {
+        // Display the appropriate reaction depending on the game phase
         if (dataCollection === true) {
           dialogueText.textContent =
             "Wait... How does this AI know so much about my work?";
@@ -278,13 +398,24 @@
           dialogueText.textContent =
             "Let's see what the AI chatbot has to say about this website. \nApparently, the most popular patterns this year are polka dots, leopard prints, and fruit patterns.";
         }
+        // Hide the choices and reveal the AI interface
         choices.style.display = "none";
         aiPage.style.display = "block";
+
+        // Display the notification introducing the next scene
         notification.style.display = "block";
+
+        // Restore the original dialogue appearance
         document.querySelector(".dialogue").classList.remove("game-prompt");
       });
 
+      /* CHOICE 2: OPEN THE LINK
+      The player can explore the website instead of consulting AI.
+      During the second phase, even this alternative presents
+      messages suggesting that personal information has been collected. */
+
       openButton.addEventListener("click", function () {
+        // Display the appropriate reaction depending on the game phase
         if (dataCollection === true) {
           dialogueText.textContent =
             "Wait... How does this website know so much about my work?";
@@ -292,12 +423,23 @@
           dialogueText.textContent =
             "Yeah, I'll check it myself. \nI can see that polka dots are trending, especially in blue and brown colour palettes. \nNext, animal prints like leopard and fruit patterns seem to be making a comeback.";
         }
+        // Hide the choices and display The Fold Line website
         choices.style.display = "none";
         searchDesign.style.display = "block";
+
+        // Hide the search engine interface
         browserContent.style.display = "none";
+
+        // Display the notification introducing the next scene
         notification.style.display = "block";
+
+        // Restore the original dialogue appearance
         document.querySelector(".dialogue").classList.remove("game-prompt");
       });
+
+      /* SEARCH INTERACTION:
+      Clicking the SEARCH button hides the home screen
+      and reveals the predefined search results. */
 
       searchStart.addEventListener("click", function () {
         browserHome.style.display = "none";

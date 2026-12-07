@@ -1,42 +1,85 @@
-/* Main page background*/
+/* GENERAL PAGE SETTINGS:
+Maintain the black background and custom eye cursor
+used throughout the visual novel. */
+
 body {
   background-color: #000;
   margin: 0;
   width: 100%;
   height: 100vh;
+
+  /* Custom cursor */
+
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
 }
 
+/* MIND BACKGROUND:
+Reuse the illustration representing the character's inner thoughts.
+JavaScript replaces this image with the final illustration
+when the dialogue sequence is complete. */
+
 .mind-background {
+  /* Position the illustration behind the other elements */
+
   position: fixed;
   inset: 0;
   z-index: -1;
+
+  /* Background image settings */
 
   background-image: url("image/Your_Mind.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
+
+  /* Preserve the pixel art appearance */
+
   image-rendering: pixelated;
 }
 
+/* ENDING TITLE:
+The title and subtitle remain hidden throughout the dialogue.
+JavaScript reveals this container at the end of the sequence.
+Its position places the final message over the ending illustration. */
+
 #ending-title {
+  /* Initially hide the ending title */
+
   display: none;
+
+  /* Position and horizontal alignment */
+
   position: absolute;
   top: 3%;
   left: 53%;
   transform: translateX(-50%);
+
+  /* Container dimensions and text alignment */
+
   width: 90%;
   text-align: center;
+
+  /* Maintain the retro video game typography */
+
   font-family: "Tiny5", serif;
 }
+
+/* MAIN TITLE:
+Reuse the turquoise colour associated with the visual identity
+of the game. The large font size emphasizes the return
+of the original title. */
 
 #ending-title h1 {
   color: #4dffed;
   font-size: 100px;
   margin: 0;
 }
+/* FINAL MESSAGE:
+The subtitle uses a contrasting pink colour and a smaller
+font size to distinguish it from the main title.
+It reminds the player that digital surveillance continues. */
 
 #ending-title h2 {
   color: #b91372;
@@ -44,18 +87,24 @@ body {
   margin: 10px 0;
 }
 
-/* Visual novel dialogue box*/
+/* DIALOGUE BOX:
+Maintain the same dialogue interface used throughout the game.
+The final dialogue remains visible even after the ending
+illustration and title appear. */
 
 .dialogue {
+  /* Position and horizontal alignment */
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Dimensions and spacing */
   width: 60%;
   padding: 12px 20px;
   box-sizing: border-box;
 
+  /* Background, border and typography */
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
   color: rgb(255, 0, 81);
@@ -63,27 +112,45 @@ body {
   font-family: "Tiny5", serif;
 }
 
+/* Preserve line breaks introduced in the JavaScript dialogues */
+
 #dialogue-text {
   white-space: pre-line;
 }
 
+/* NEXT BUTTON:
+Reuse the navigation button design introduced
+in the previous scenes of the visual novel. */
+
 #next-button {
+  /* Button colours and border */
+
   background-color: rgb(255, 0, 119);
   color: rgb(0, 255, 213);
   border: 3px solid rgb(216, 2, 102);
+
+  /* Font and spacing */
+
   font-family: "Tiny5", serif;
   font-size: 20px;
   padding: 5px 15px;
+
+  /* Closed eye cursor */
+
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Allow buttons to inherit the cursor style */
 
 #next-button:hover {
   background-color: rgb(0, 255, 213);
   color: rgb(255, 0, 119);
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
+
+/* Reverse the colours and add a shadow on hover */
 
 button {
   cursor: inherit;

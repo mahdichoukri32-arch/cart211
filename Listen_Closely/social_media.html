@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,20 +38,32 @@
     />
   </head>
   <body>
+    <!-- Background illustration representing the smartphone -->
+
     <div class="social-media-background" id="social-media-background"></div>
 
-    <!--Delivery app interface-->
+    <!-- SOCIAL MEDIA INTERFACE:
+    Hearts2Heards is a fictional social media platform.
+    The interface combines personal publications and advertisements
+    to recreate the experience of browsing a social media feed. -->
 
     <div class="social-media">
       <h2>Hearts2Heards</h2>
 
-      <!--Scroll to see all -->
+      <!-- Encourage the player to explore the entire feed -->
+
       <p class="scroll-hint">SCROLL ↓</p>
 
-      <!--Restaurant listings-->
+      <!-- SOCIAL MEDIA FEED:
+      The social class defines the common appearance of each post.
+      Specific IDs allow JavaScript to modify individual publications
+      during the data collection phase. -->
+
       <div class="social-list">
+        <!-- Personal publication featuring two puppies -->
+
         <div class="social" id="dog_product">
-          <!--Pizzabolic-->
+          <!--Personal publication about cute dogs-->
           <h3>New Friends!!</h3>
           <img
             id="social-image"
@@ -62,10 +74,14 @@
             Our beautiful pupies, Samba has been reconnected to its little
             brothers. Say hello, to Zumba 🐶!!
           </p>
+
+          <!-- Display the number of likes received by the publication -->
+
           <p class="likes">♡ 800 likes</p>
         </div>
 
-        <!--Sichuan-->
+        <!-- Pizzabolic advertisement -->
+
         <div class="social" id="pizza_ad">
           <img id="social-image" src="image/pizza.png" alt="orange-chicken" />
           <h3>Pizzabolic ✔︎</h3>
@@ -73,7 +89,8 @@
           <p class="likes">♡ 150 likes</p>
         </div>
 
-        <!--December-->
+        <!-- Personal publication about December café -->
+
         <div class="social" id="coffee_ad">
           <h3>Coffee Break</h3>
           <img id="social-image" src="image/best-coffee.png" alt="coffee" />
@@ -84,7 +101,10 @@
           <p class="likes">♡ 50 likes</p>
         </div>
 
-        <!--Out-In-->
+        <!-- OUT-IN ADVERTISEMENT:
+        This publication creates a connection between the social media
+        feed and the character's previous visit to the delivery app. -->
+
         <div class="social" id="burger_ad">
           <h3>Out-In</h3>
           <img
@@ -100,7 +120,11 @@
           <p class="likes">♡ 128 likes</p>
         </div>
 
-        <!--Data collect-->
+        <!-- QUESTIONING DATA COLLECTION:
+        This publication introduces doubts about personalized
+        recommendations and electronic surveillance.
+        Its ID allows JavaScript to hide it during the second phase. -->
+
         <div class="social" id="question">
           <h3>Question ? 🧐</h3>
           <p>
@@ -113,17 +137,25 @@
       </div>
     </div>
 
-    <!-- Visual novel dialogue box-->
+    <!-- DIALOGUE BOX:
+    Displays the character's reactions to the different publications.
+    The NEXT button allows the player to progress through the scene. -->
+
     <div class="dialogue">
       <p id="dialogue-text">Let's take a break and check Hearts2Heards..</p>
-
-      <!--Character's thoughts and NEXT button-->
       <button id="next-button">NEXT</button>
     </div>
 
     <script>
+      // Access the dialogue text and navigation button
+
       const dialogueText = document.getElementById("dialogue-text");
       const nextButton = document.getElementById("next-button");
+
+      /* SOCIAL MEDIA DIALOGUES:
+      The character reacts to the publications while gradually
+      noticing connections between the advertisements and
+      previous online activities. */
 
       let dialogues = [
         "Let's take a break and check my Hearts2Heards.",
@@ -136,12 +168,20 @@
         "Look a post talking about that. I don't know if I can relate completely. Maybe it's coincidence!",
       ];
 
+      // Start with the first dialogue in the array
+
       let dialogueIndex = 0;
+
+      // Retrieve the current game phase from sessionStorage
 
       const dataCollection =
         sessionStorage.getItem("dataCollection") === "true";
 
+      // Select the publication that will disappear during the second phase
+
       const Delete = document.getElementById("question");
+
+      // Access the publications that will be modified
 
       const outIn = document.getElementById("burger_ad");
 
@@ -151,7 +191,14 @@
 
       const Coffee = document.getElementById("coffee_ad");
 
+      /* DATA COLLECTION PHASE:
+      During the second visit, personal publications become
+      advertisements and commercial messages become more aggressive.
+      The same HTML page is reused with different content and colours. */
+
       if (dataCollection === true) {
+        // Replace the original dialogue sequence
+
         dialogues = [
           "EH!? Even the visual of my social media changed it.",
           "What happened to my likes, they turn to those weird eyes.",
@@ -165,25 +212,48 @@
           "I have to check my computer",
         ];
 
+        // Display the first dialogue of the second phase
+
         dialogueText.textContent = dialogues[0];
+
+        // Transform the personal publication into an adoption advertisement
 
         Dog.querySelector("p").textContent =
           "You can resist the cuteness of pupies, isn't it? So why not adopt them! Call the (418) 614-1607";
 
+        // Replace the pizza promotion with a more aggressive message
+
         Pizza.querySelector("p").textContent =
           "Your pizza are still waiting for you! Don't let them down! We want your money!";
+
+        // Transform the coffee publication into an advertisement
 
         Coffee.querySelector("p").textContent =
           "The season is alway good to have delicious caramel latte in December café!! Check our new products in our application : December café.";
 
+        // Modify the first paragraph of the Out-In advertisement
+
         outIn.querySelector("p").textContent =
           "You're not hungry? We'll make you hungry. Discover our burgers offer in Crave it - For you !";
 
+        // Activate the alternative visual appearance through CSS
+
         document.body.classList.add("data-collection");
+
+        /* LIKES AND SURVEILLANCE:
+        The heart symbols are replaced with eye icons.
+        This transformation shifts the meaning of the counters
+        from social approval to observation and surveillance. */
+
+        // Select all elements containing the likes class
 
         const likes = document.querySelectorAll(".likes");
 
+        // Loop through every like counter
+
         for (let i = 0; i < likes.length; i++) {
+          // Replace the heart with an eye image and likes with views
+
           likes[i].innerHTML = likes[i].textContent
             .replace(
               "♡",
@@ -196,19 +266,38 @@
       if (dialogueIndex === 0) {
       }
 
+      /* DIALOGUE AND NAVIGATION:
+      The dialogue index controls the character's reactions,
+      the disappearance of a publication and the transition
+      to the next scene. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
+
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the text
+
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
+
+          /* DISAPPEARING PUBLICATION:
+          Hide the publication questioning data collection
+          at a specific moment during the second phase.
+          This suggests that the platform can control
+          the information its users can access. */
 
           if (dialogueIndex === 8 && dataCollection === true) {
             Delete.style.display = "none";
           }
 
+          // Change the button when the last dialogue is reached
+
           if (dialogueIndex === dialogues.length - 1) {
             nextButton.textContent = "CONTINUE →";
           }
         } else {
+          // Choose the next scene depending on the current game phase
+
           if (dataCollection === false) {
             window.location.href = "talk_to_yourself.html";
           } else {

@@ -1,14 +1,25 @@
+/* GENERAL PAGE SETTINGS:
+Maintain the black background and custom eye cursor
+used throughout the visual novel. */
+
 body {
   background-color: #000;
   margin: 0;
   width: 100%;
   height: 100vh;
+
+  /* Custom cursor */
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
 }
 
+/* COMPUTER BACKGROUND:
+The illustration provides the visual structure of the computer.
+The browser interface is positioned over its screen. */
+
 .search-background {
+  /* Position the illustration behind the interactive elements */
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -17,77 +28,108 @@ body {
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
+
+  /* Preserve the pixel art appearance */
   image-rendering: pixelated;
 }
 
-/* Scrollable restaurant list*/
+/* BROWSER INTERFACE:
+The container is positioned inside the computer illustration.
+Its dimensions and scrolling properties allow the player
+to explore the search engine without leaving the computer screen. */
 
 .broswer-content {
+  /* Position and horizontal alignment */
   position: absolute;
   top: 10.8%;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Interface dimensions */
   width: 58%;
   height: 74%;
 
+  /* Internal spacing */
   padding: 16px;
   box-sizing: border-box;
 
+  /* Background and text colours */
   background-color: rgb(185, 19, 114);
   color: rgb(65, 234, 212);
 
+  /* Customize the scrollbar to match the browser interface */
   scrollbar-width: thin;
   scrollbar-color: rgb(65, 234, 212) rgb(185, 19, 114);
 
-  color: rgb(65, 234, 212);
+  /* Font and text appearance */
+
   font-family: "Tiny5", serif;
   font-size: 16px;
   text-align: center;
+
+  /* Enable vertical scrolling and prevent horizontal scrolling */
   overflow-y: auto;
   overflow-x: hidden;
 }
 
+/* SEARCH BAR:
+Flexbox separates the predefined search query from
+the search icon to simulate a search engine interface. */
+
 .search-bar {
+  /* Arrange the search query and icon horizontally */
   display: flex;
   justify-content: space-between;
   align-items: center;
 
+  /* Dimensions and spacing */
   padding: 10px 15px;
   margin: 15px 0;
 
+  /* Background, border and text colour */
   background-color: rgba(255, 37, 161, 0.5);
   border: 2px solid rgb(255, 33, 159);
   color: rgb(65, 234, 212);
 }
 
-/* Delivery app positioning and design*/
+/* RESEARCH LIST:
+This container groups the website recommendations.
+Its border and background distinguish the search results
+from the other elements of the browser interface. */
 
 .research-list {
+  /* Dimensions and spacing */
   width: 100%;
   padding: 10px;
   box-sizing: border-box;
 
-  padding: 10px;
-  box-sizing: border-box;
-
+  /* Background, border and typography */
   background-color: rgb(185, 19, 114);
   border: 2px solid rgb(151, 16, 93);
   color: rgb(77, 255, 237);
   font-family: "Tiny5", serif;
 }
 
+/* WATERWOLF HOME SCREEN:
+Flexbox centers the logo, title, slogan and SEARCH button
+to recreate the appearance of a search engine home page. */
+
 #browser-home {
+  /* Arrange and center the content vertically */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
+  /* Dimensions and spacing */
   min-height: 100%;
   box-sizing: border-box;
   text-align: center;
   gap: 12px;
 }
+
+/* WATERWOLF LOGO:
+Maintain the original image proportions and pixel art appearance. */
 
 #browser-home img {
   width: 120px;
@@ -96,46 +138,72 @@ body {
   image-rendering: pixelated;
 }
 
+/* Search engine title */
+
 #browser-home h1 {
   font-family: "Tiny5", serif;
   font-size: 36px;
   margin: 0;
 }
 
+/* SEARCH BUTTON:
+Maintain the visual identity of the interactive buttons
+used throughout the visual novel. */
+
 #search-start {
+  /* Font and text appearance */
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
+
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
+
+  /* Closed eye cursor */
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
 
+/* Hide the search results until the SEARCH button is clicked */
+
 #search-results {
   display: none;
 }
 
-/* Restaurant cards*/
+/* SEARCH RESULT CARDS:
+Each result is separated by a horizontal border.
+The transparent background maintains the appearance
+of a continuous list of website recommendations. */
 
 .research {
   background: transparent;
   border: none;
   border-bottom: 1px solid rgb(65, 100, 115);
 
+  /* Internal and external spacing */
   padding: 12px 4px;
   margin-bottom: 8px;
 }
+
+/* Distinguish website titles from their descriptions */
 
 .research h3 {
   color: rgb(65, 234, 212);
   margin: 5px 0;
 }
 
+/* Maintain consistent spacing between paragraphs */
+
 .research p {
   margin: 5px 0;
 }
+
+/* WEBSITE URLS:
+Use a smaller font size to distinguish URLs from descriptions.
+The overflow-wrap property prevents long URLs from extending
+beyond the available width of the search results. */
 
 .link {
   font-size: 12px;
@@ -143,17 +211,26 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Visual novel dialogue box*/
+/* DIALOGUE BOX:
+Maintain the same dialogue interface used in previous scenes.
+The fixed position keeps the character's thoughts visible
+at the bottom of the browser window. */
 
 .dialogue {
+  /* Position and horizontal alignment */
+
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Dimensions and spacing */
+
   width: 60%;
   padding: 12px 20px;
   box-sizing: border-box;
+
+  /* Background, border and typography */
 
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
@@ -161,9 +238,13 @@ body {
   font-family: "Tiny5", serif;
 }
 
+/* Preserve line breaks introduced in the JavaScript dialogues */
+
 #dialogue-text {
   white-space: pre-line;
 }
+
+/* Hide the eye icon until the player reaches a choice */
 
 #game-eye {
   display: none;
@@ -172,6 +253,11 @@ body {
   image-rendering: pixelated;
 }
 
+/* GAME PROMPT:
+JavaScript adds the game-prompt class when the player
+needs to make a decision. The different colours distinguish
+the interactive question from the character's usual thoughts. */
+
 .dialogue.game-prompt {
   background-color: rgb(255, 0, 119);
   border-color: rgb(216, 2, 102);
@@ -179,21 +265,36 @@ body {
   text-align: center;
 }
 
+/* Reveal the eye icon when the game-prompt class is active */
+
 .dialogue.game-prompt #game-eye {
   display: block;
 }
 
+/* NEXT BUTTON:
+Reuse the navigation button design to maintain
+visual consistency throughout the game. */
+
 #next-button {
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   color: rgb(0, 255, 213);
   border: 3px solid rgb(216, 2, 102);
+
+  /* Font and spacing */
+
   font-family: "Tiny5", serif;
   font-size: 20px;
   padding: 5px 15px;
+
+  /* Closed eye cursor */
+
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Reverse the colours and add a shadow on hover */
 
 #next-button:hover {
   background-color: rgb(0, 255, 213);
@@ -201,10 +302,15 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
-/* Purchase button and hover effects */
+/* PLAYER CHOICES:
+The container remains hidden until JavaScript displays
+the two options at the end of the dialogue sequence. */
 
 #choices {
   display: none;
+
+  /* Position the choices near the dialogue box */
+
   position: absolute;
   top: 85%;
   left: 50%;
@@ -212,23 +318,27 @@ body {
   gap: 15px;
 }
 
+/* LISTEN TO THE AI BUTTON */
+
 #ai-button {
-  /*Font*/
+  /* Font and text appearance */
 
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
-  /*Cursor*/
+  /* Closed eye cursor */
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Visual feedback when hovering over the AI button */
 
 #ai-button:hover {
   background-color: rgb(0, 255, 213);
@@ -236,30 +346,38 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* Maintain the closed eye cursor on hover */
+
 #ai-button:hover {
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* OPEN LINK AND OPEN MAIL BUTTONS:
+Group both selectors to give the website and email buttons
+the same visual appearance without repeating their properties. */
 
 #open-button,
 #open-mail {
-  /*Font*/
+  /* Font and text appearance */
 
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
-  /*Cursor*/
+  /* Closed eye cursor */
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Apply the same hover effect to both buttons */
 
 #open-button:hover,
 #open-mail:hover {
@@ -268,6 +386,8 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* Maintain the closed eye cursor on hover */
+
 #open-button:hover,
 #open-mail:hover {
   cursor:
@@ -275,30 +395,37 @@ body {
     crosshair;
 }
 
+/* PIXEL BUTTON STYLE:
+Retain the shared visual style used for interactive buttons
+in the other scenes of the visual novel. */
+
 .pixel-button {
-  /*Position*/
+  /* Position and horizontal alignment */
 
   position: absolute;
   left: 48%;
   top: 70%;
   transform: translateX(-50%);
 
-  /*Font*/
+  /* Font and text appearance */
 
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
-  /*Cursor*/
+  /* Closed eye cursor */
+
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Visual feedback on hover */
 
 .pixel-button:hover {
   background-color: rgb(0, 255, 213);
@@ -306,43 +433,69 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* Maintain the closed eye cursor on hover */
+
 .pixel-button:hover {
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
 
+/* Allow buttons to inherit the cursor style */
+
 button {
   cursor: inherit;
 }
 
+/* THE FOLD LINE WEBSITE:
+The website occupies the computer screen when the player
+chooses to open the link instead of consulting the AI.
+Its scrolling properties allow the player to explore
+the different design recommendations. */
+
 .page {
+  /* Website background colour */
+
   background-color: rgb(216, 2, 102);
+
+  /* Position and horizontal alignment */
 
   position: absolute;
   top: 10.2%;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Website dimensions */
+
   width: 58%;
   height: 76.5%;
+
+  /* Internal spacing */
 
   padding: 16px;
   box-sizing: border-box;
 
+  /* Hide the website until JavaScript reveals it */
+
   display: none;
+
+  /* Font and text colour */
 
   font-family: "Tiny5", serif;
   color: rgb(0, 255, 213);
 
+  /* Enable vertical scrolling and prevent horizontal scrolling */
+
   overflow-y: auto;
   overflow-x: hidden;
+
+  /* Customize the scrollbar to match the website */
 
   scrollbar-width: thin;
   scrollbar-color: rgb(0, 255, 213) rgb(255, 0, 119);
 }
 
-/* Scroll instruction*/
+/* Visual instruction encouraging the player to scroll */
 
 .scroll-hint {
   color: rgb(255, 0, 81);
@@ -351,6 +504,10 @@ button {
   text-align: center;
 }
 
+/* DESIGN ILLUSTRATIONS:
+Use consistent dimensions for the different pattern illustrations.
+The pixelated rendering maintains the visual identity of the game. */
+
 .design img {
   width: 250px;
   height: 200px;
@@ -358,34 +515,55 @@ button {
   image-rendering: pixelated;
 }
 
+/* SEARCH RESULTS LAYOUT:
+Flexbox arranges the research list and the AI container
+next to each other within the browser interface. */
+
 .results-layout {
   display: flex;
   gap: 15px;
   align-items: center;
 }
 
+/* Allow the research list to occupy the available space */
+
 .results-layout .research-list {
   flex: 6;
   min-width: 0;
 }
 
+/* WATERWOLF AI INTERFACE:
+The AI recommendations remain hidden until the player
+chooses to consult the assistant. Its background colour
+distinguishes it from the original search results. */
+
 #ai-page {
   display: none;
+
+  /* Layout and text alignment */
+
   flex: 4;
   min-width: 0;
   text-align: center;
+
+  /* AI interface background */
   background-color: rgb(255, 27, 156);
 }
+
+/* Display the AI design recommendations next to each other */
 
 #ai-page .design {
   display: inline-block;
 }
 
+/* Reduce the image dimensions inside the AI interface */
 #ai-page .design img {
   width: 80px;
   height: 80px;
 }
 
+/* AI CONTAINER:
+Flexbox centers the AI interface within the results layout. */
 .ai-title {
   display: flex;
   align-items: center;
@@ -393,27 +571,45 @@ button {
   gap: 10px;
 }
 
+/* Default image styling inside the AI container */
 .ai-title img {
+  /* Image dimensions and pixel art appearance */
   width: 35px;
   height: auto;
   image-rendering: pixelated;
+
+  /* Adjust the vertical position */
   position: relative;
   top: 15px;
 }
 
+/* EMAIL NOTIFICATION:
+The notification appears after the player chooses between
+the AI assistant and The Fold Line website.
+Its contrasting colours attract the player's attention
+and introduce the next scene of the visual novel. */
+
 .notification {
+  /* Background colour and box sizing */
   background-color: #fdfffc;
   box-sizing: border-box;
 
+  /* Position the notification over the computer screen */
   position: fixed;
   bottom: 19%;
   left: 65%;
-  width: 280px;
-  padding: 15px;
+
+  /* Dimensions and spacing */
+  width: 250px;
+  padding: 10px;
+
+  /* Display the notification above the browser interface */
   z-index: 10;
 
+  /* Hide the notification until JavaScript reveals it */
   display: none;
 
+  /* Font and text appearance */
   color: #ff0022;
   font-family: "Tiny5", serif;
   font-size: 16px;
@@ -422,4 +618,37 @@ button {
 .notification h1 {
   font-size: 22px;
   margin: 0;
+}
+
+/* DATA COLLECTION PHASE:
+JavaScript adds the data-collection class to the body.
+These selectors modify the original browser and website
+without requiring separate HTML pages or stylesheets.
+The darker backgrounds and red colours create a visual
+contrast between the two phases of the game. */
+
+/* Modify the browser interface and The Fold Line website */
+
+.data-collection .broswer-content,
+.data-collection .page {
+  background-color: #290009;
+  color: #ff334d;
+}
+
+/* Modify the search results, search bar and AI interface */
+
+.data-collection .research-list,
+.data-collection .search-bar,
+.data-collection #ai-page {
+  background-color: #410013;
+  color: #ff334d;
+  border-color: #ff0022;
+}
+
+/* Change the SEARCH button colours during the second phase */
+
+.data-collection #search-start {
+  background-color: #ff0022;
+  color: #fdfffc;
+  border-color: #900020;
 }

@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,8 +38,15 @@
     />
   </head>
   <body>
+    <!-- Background illustration representing the smartphone -->
+
     <div class="delivery-background"></div>
-    <!--Delivery app interface-->
+
+    <!-- DELIVERY APP HOME SCREEN:
+    Introduces the fictional delivery platform, Crave It.
+    The RESTAURANT LIST button allows the player to access
+    the available restaurants. -->
+
     <div id="delivery-home">
       <h1>Crave it</h1>
 
@@ -47,22 +54,31 @@
       <button id="restaurant-button">RESTAURANT LIST</button>
     </div>
 
+    <!-- Delivery app interface containing the restaurant recommendations -->
+
     <div class="delivery-content">
       <h2>What's nearby</h2>
 
-      <!--Scroll to see all -->
+      <!-- Encourage the player to scroll through the restaurant list -->
+
       <p class="scroll-hint">SCROLL ↓</p>
 
-      <!--Restaurant listings-->
+      <!-- RESTAURANT LIST:
+      Each restaurant contains an illustration, a name and
+      promotional information. CSS makes the list scrollable
+      to recreate the experience of a mobile delivery app. -->
+
       <div class="restaurant-list">
         <div class="restaurant">
-          <!--Pizzabolic-->
+          <!-- Pizzabolic restaurant -->
+
           <h3>Pizzabolic</h3>
           <img id="restaurant-image" src="image/pizza.png" alt="pizza" />
           <p>New Brazilian Pizza to celebrate Mardi Gras!</p>
         </div>
 
-        <!--Sichuan-->
+        <!-- Sichuan restaurant -->
+
         <div class="restaurant">
           <img
             id="restaurant-image"
@@ -73,7 +89,10 @@
           <p>Try out our delicious and authentic orange chicken plate!!</p>
         </div>
 
-        <!--Out-In-->
+        <!-- OUT-IN RESTAURANT:
+        The specific ID allows JavaScript to modify this restaurant
+        and move it to the top of the list during the second phase. -->
+
         <div class="restaurant" id="out-in">
           <h3>Out-In</h3>
           <img
@@ -87,25 +106,37 @@
       </div>
     </div>
 
-    <!-- Visual novel dialogue box-->
+    <!-- DIALOGUE BOX:
+    Contains the character's thoughts, the NEXT button
+    and an eye icon displayed during the player's choices. -->
+
     <div class="dialogue">
       <img id="game-eye" src="image/Cursor.png" alt="Eye icon" />
 
       <p id="dialogue-text">Let's see what's nearby.</p>
 
-      <!--Character's thoughts and NEXT button-->
       <button id="next-button">NEXT</button>
     </div>
 
-    <!--Character's thoughts and NEXT button-->
+    <!-- PLAYER CHOICES:
+    The player can decide whether to order food or save money.
+    These buttons are revealed through JavaScript. -->
+
     <div id="choices">
       <button id="order-button">ORDER THIS COMBO</button>
       <button id="save-button">SAVE YOUR POCKET</button>
     </div>
 
     <script>
+      /* GAME PHASE:
+      sessionStorage allows me to reuse the same HTML page
+      during both phases of the game. The content changes
+      depending on the stored dataCollection value. */
+
       const dataCollection =
         sessionStorage.getItem("dataCollection") === "true";
+
+      // Dialogues for the first visit to the delivery app
 
       let dialogues = [
         "Let's see what's nearby.",
@@ -114,9 +145,15 @@
         "Oh! Burgers! And they have a great combo: two burgers and nuggets for $13.",
       ];
 
+      // Start with the first dialogue in the array
+
       let dialogueIndex = 0;
 
+      // Remember whether the player has discovered the new currency
+
       let priceRevealed = false;
+
+      // Access the HTML elements used during the interaction
 
       const dialogueText = document.getElementById("dialogue-text");
       const deliveryHome = document.getElementById("delivery-home");
@@ -127,9 +164,14 @@
       const restaurantList = document.querySelector(".restaurant-list");
       const outIn = document.getElementById("out-in");
 
-      restaurantList.prepend(outIn);
+      /* DATA COLLECTION PHASE:
+      During the second visit, the delivery app becomes more
+      personalized. The recommendations and promotional messages
+      suggest that the platform knows the character's preferences. */
 
       if (dataCollection === true) {
+        // Replace the original dialogue sequence
+
         dialogues = [
           "Wait... I don't remember the app to have this name !?",
           "Wait... Why is Out-In the first recommendation?",
@@ -141,9 +183,19 @@
           "Let me check.",
         ];
 
+        // Display the first dialogue of the second phase
+
         dialogueText.textContent = dialogues[0];
 
+        // Move Out-In to the top to simulate a personalized recommendation
+
+        restaurantList.prepend(outIn);
+
+        // Change the name of the delivery app
+
         deliveryHome.querySelector("h1").textContent = "Crave It - For You";
+
+        // Replace the original restaurant description
 
         outIn.querySelector("p").textContent =
           "Your favourite burgers are waiting for you!";
@@ -151,13 +203,24 @@
         outIn.querySelector(".limited-offer").textContent =
           "Exclusive offer - $0 delivery fee!";
 
+        /* ALTERNATIVE CURRENCY:
+        When the player clicks on Out-In, the original prices
+        are replaced with eye icons. These icons represent
+        personal information as an alternative form of payment. */
+
         outIn.addEventListener("click", function () {
+          // Remember that the player has discovered the currency
+
           priceRevealed = true;
           outIn.querySelector("p").innerHTML =
             'Tow burgers and nuggets - 130 <img class="eye-price" src="image/Cursor.png" alt="eyes">';
 
+          // Use innerHTML to insert eye images alongside the prices
+
           outIn.querySelector(".limited-offer").innerHTML =
             'Delivery - 0 <img class="eye-price" src="image/Cursor.png" alt="eyes">';
+
+          // Restore the navigation button if the last dialogue has been reached
 
           if (dialogueIndex === dialogues.length - 1) {
             nextButton.textContent = "CONTINUE →";
@@ -168,8 +231,12 @@
         nextButton.textContent = "NEXT";
         nextButton.style.display = "block";
 
+        // Activate the alternative visual appearance through CSS
+
         document.body.classList.add("data-collection");
       }
+
+      // Display the app's home screen at the beginning
 
       if (dialogueIndex === 0) {
         deliveryHome.style.display = "flex";
@@ -177,20 +244,33 @@
         deliveryContent.style.display = "none";
       }
 
+      // Hide the home screen and display the restaurant list
+
       RestaurantButton.addEventListener("click", function () {
         deliveryHome.style.display = "none";
         deliveryContent.style.display = "flex";
       });
 
+      /* DIALOGUE AND NAVIGATION:
+      The NEXT button controls the progression of the scene.
+      Different conditions determine which interactions become
+      available and which page the player visits next. */
+
       nextButton.addEventListener("click", function () {
+        // Choose the next scene depending on the current game phase
+
         if (nextButton.textContent === "CONTINUE →") {
           if (dataCollection === true) {
             window.location.href = "social_media.html";
           } else {
             window.location.href = "computer.html";
           }
+          // Stop the function after redirecting the player
+
           return;
         }
+
+        // Progress through the dialogues and display the restaurants
 
         if (dialogueIndex < dialogues.length - 1) {
           dialogueIndex++;
@@ -198,16 +278,23 @@
           deliveryHome.style.display = "none";
           deliveryContent.style.display = "flex";
         }
+        // Present the player's choices during the first phase
+
         if (
           dialogueIndex === dialogues.length - 1 &&
           dataCollection === false
         ) {
           nextButton.style.display = "none";
-
           choices.style.display = "flex";
+
+          // Apply a different style to the dialogue box
+
           document.querySelector(".dialogue").classList.add("game-prompt");
           deliveryHome.style.display = "none";
         }
+
+        // Require the player to discover the currency during the second phase
+
         if (dialogueIndex === dialogues.length - 1 && dataCollection === true) {
           if (priceRevealed === true) {
             nextButton.textContent = "CONTINUE →";
@@ -217,26 +304,44 @@
         }
       });
 
+      /* PLAYER CHOICES:
+      Each choice produces a different reaction from the character,
+      but both options allow the main narrative to continue. */
+
       const orderButton = document.getElementById("order-button");
       const saveButton = document.getElementById("save-button");
+
+      // Display the character's reaction to ordering food
 
       orderButton.addEventListener("click", function () {
         dialogueText.textContent =
           "Maybe it's my lucky day. I'll order that right now. It should arrive in 30 minutes. \nIn the meantime, I still have a bag of nuts tucked away in the cupboard.";
+
+        // Hide the choices and restore the original dialogue style
+
         choices.style.display = "none";
         deliveryHome.style.display = "none";
         document.querySelector(".dialogue").classList.remove("game-prompt");
+
+        // Allow the player to continue to the next scene
 
         nextButton.textContent = "CONTINUE →";
         nextButton.style.display = "block";
       });
 
+      // Display an alternative reaction if the player decides to save money
+
       saveButton.addEventListener("click", function () {
         dialogueText.textContent =
           "Yeah, this seems a bit pricey, especially since the nugget portion only comes with three nuggets. \nMaybe I should just figure out what I can cook with what I have at home.";
+
+        // Hide the choices and restore the original dialogue style
+
         choices.style.display = "none";
         deliveryHome.style.display = "none";
         document.querySelector(".dialogue").classList.remove("game-prompt");
+
+        // Allow the player to continue regardless of the decision
 
         nextButton.textContent = "CONTINUE →";
         nextButton.style.display = "block";

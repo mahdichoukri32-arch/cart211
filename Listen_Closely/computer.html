@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,7 +38,14 @@
     />
   </head>
   <body>
+    <!-- Background illustration representing the character's computer -->
+
     <div class="computer-background" id="computer-background"></div>
+
+    <!-- DIALOGUE BOX:
+    Contains the character's thoughts as they return to work.
+    The NEXT button allows the player to progress through the scene. -->
+
     <div class="dialogue">
       <p id="dialogue-text">
         I've eaten well today. I'm ready to get back to work.
@@ -47,18 +54,31 @@
       <button id="next-button">NEXT</button>
     </div>
 
+    <!-- BROWSER INTERACTION:
+    This container creates an interactive area over the browser icon.
+    JavaScript reveals it at the end of the dialogue sequence. -->
+
     <div id="search-engine">
       <button id="pixel-button" class="pixel-button">OPEN BROWSER</button>
     </div>
 
     <script>
+      /* DIALOGUE SYSTEM:
+      The dialogues array stores the character's thoughts.
+      This sequence introduces the character's research
+      and prepares the transition to the search engine. */
+
       let dialogues = [
         "I've eaten well today. I'm ready to get back to work.",
         "Wait a minute, I still have something to research for my project.",
         "Let me open the browser. I don't think it'll take that long.",
       ];
 
+      // Start with the first dialogue in the array
+
       let dialogueIndex = 0;
+
+      // Access the HTML elements used during the interaction
 
       let dialogueText = document.getElementById("dialogue-text");
       let nextButton = document.getElementById("next-button");
@@ -66,21 +86,38 @@
       let Broswer = document.getElementById("search-engine");
       let OpenAppButton = document.getElementById("pixel-button");
 
+      /* COMPUTER INTERACTION:
+      The background changes as the player progresses
+      through the dialogues. This simulates the character
+      accessing the computer's home screen. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
+
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the displayed text
+
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
-          // Show the smartphone home page
+
+          // Display the computer's home screen at the second dialogue
+
           if (dialogueIndex === 1) {
             Computer.style.backgroundImage =
               'url("image/Computer_Home_Page.png")';
           }
         }
+
+        // Hide the NEXT button and reveal the browser interaction
+
         if (dialogueIndex === dialogues.length - 1) {
           nextButton.style.display = "none";
           Broswer.style.display = "block";
         }
       });
+
+      // Redirect the player to the search engine
+
       OpenAppButton.addEventListener("click", function () {
         window.location.href = "search_engine.html";
       });

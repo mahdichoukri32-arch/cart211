@@ -1,10 +1,24 @@
+/* RESPONSIVE DESIGN:
+This media query adapts the visual novel to screens
+with a width of 768 pixels or less.
+
+The following rules override the original desktop styles
+to maintain the visibility of the illustrations, readability
+of the dialogues and accessibility of the interactive elements
+on smaller screens. */
+
 @media screen and (max-width: 768px) {
-  /* Home page */
+  /* HOME PAGE:
+  Adapt the opening screen to smaller devices while
+  preserving the proportions of the background illustration. */
 
   .home {
     background-size: contain;
     background-position: center;
   }
+
+  /* Reposition the introductory content over the illustration.
+  Flexbox arranges the title, subtitle and START button vertically. */
 
   .intro-content {
     position: absolute;
@@ -19,6 +33,8 @@
     gap: 12px;
   }
 
+  /* Reduce the main title size and remove its original positioning */
+
   .intro-content h1 {
     position: static;
     font-size: 22px;
@@ -28,6 +44,8 @@
     text-align: center;
   }
 
+  /* Adapt the subtitle to the available space */
+
   .intro-content h2 {
     position: static;
     font-size: 12px;
@@ -35,6 +53,8 @@
     margin: 0;
     transform: none;
   }
+
+  /* Adjust the START button dimensions and positioning */
 
   .intro-content #pixel-button {
     position: static;
@@ -44,15 +64,25 @@
     transform: none;
   }
 
-  /* Smartphone */
+  /* SMARTPHONE:
+  Resize the smartphone illustrations according to the
+  viewport height. The horizontal adjustment maintains
+  the alignment between the illustration and its interface. */
+
   .smartphone-background,
   .delivery-background {
     background-size: auto 70%;
     background-position: calc(50% + 2.5vh) center;
   }
+
+  /* Increase the dialogue width to improve readability */
+
   .dialogue {
     width: 95%;
   }
+
+  /* Resize and reposition the personal photograph
+  to fit inside the smartphone illustration. */
 
   #photo-widget {
     width: 25vh;
@@ -61,7 +91,9 @@
     left: 50%;
   }
 
-  /* Delivery */
+  /* DELIVERY APP:
+  Reposition the interactive elements and resize the delivery
+  interface to fit within the smartphone illustration. */
 
   #delivery-app {
     top: 48%;
@@ -70,10 +102,14 @@
     height: 0;
   }
 
+  /* Display the interactive button without requiring a hover */
+
   #pixel-button {
     display: block;
     font-size: 18px;
   }
+
+  /* Provide visual feedback when the button is hovered or activated */
 
   #pixel-button:hover,
   #pixel-button:active {
@@ -82,10 +118,15 @@
     box-shadow: 5px 5px 0 rgb(216, 2, 102);
   }
 
+  /* Arrange the delivery home screen vertically */
+
   #delivery-home {
     flex-direction: column;
     z-index: 1;
   }
+
+  /* Adapt the delivery interface to the dimensions
+  of the smartphone illustration on smaller screens. */
 
   #delivery-home,
   .delivery-content {
@@ -96,27 +137,25 @@
     max-width: 90%;
   }
 
+  /* Provide additional height for the restaurant list */
+
   .delivery-content {
     height: 48vh;
   }
+
+  /* Resize the restaurant image while preserving its proportions */
 
   #restaurant-image {
     width: 100%;
     height: auto;
   }
 
-  #choices {
-    top: auto;
-    bottom: 15px;
-    width: 90%;
-    gap: 8px;
-    justify-content: center;
-    z-index: 2;
-  }
+  /* PLAYER CHOICES:
+  Reposition the choice buttons near the bottom of the screen.
+  Their dimensions allow both options to remain visible
+  within the available horizontal space. */
 
-  .dialogue.game-prompt {
-    padding-bottom: 85px;
-  }
+  /* Adjust the dimensions of the ORDER and SAVE buttons */
 
   #order-button,
   #save-button {
@@ -125,11 +164,16 @@
     padding: 8px;
   }
 
-  /*Computer*/
+  /* COMPUTER:
+  Preserve the proportions of the computer illustration
+  and reposition the browser interaction to match
+  its location on the resized screen. */
 
   .computer-background {
     background-size: contain;
   }
+
+  /* Reposition the interactive browser area */
 
   #search-engine {
     top: 57%;
@@ -138,16 +182,22 @@
     height: 0;
   }
 
+  /* Display the OPEN BROWSER button without requiring a hover */
+
   #search-engine #pixel-button {
     display: block;
     font-size: 18px;
   }
 
-  /* Search Engine*/
+  /* SEARCH ENGINE:
+  Adapt the browser interface and The Fold Line website
+  to the smaller dimensions of the computer illustration. */
 
   .search-background {
     background-size: contain;
   }
+
+  /* Resize and reposition both website interfaces */
 
   .broswer-content,
   .page {
@@ -159,48 +209,60 @@
     font-size: 14px;
   }
 
+  /* Arrange the search results vertically instead of horizontally */
+
   .results-layout {
     flex-direction: column;
     align-items: stretch;
   }
+
+  /* Prevent design images from exceeding their container width */
 
   .design img {
     max-width: 100%;
     height: auto;
   }
 
-  #browser-home {
-    gap: 5px;
-  }
+  /* Resize the search engine logo */
 
   #browser-home img {
     width: 40px;
     height: 40px;
   }
 
-  #browser-home h1 {
-    font-size: 24px;
-  }
+  /* Reduce the search engine title size */
 
   #browser-home h1 {
     font-size: 20px;
   }
 
+  /* Further reduce the spacing between the browser elements */
+
   #browser-home {
     gap: 3px;
   }
+
+  /* Reduce the paragraph margins */
 
   #browser-home p {
     margin: 4px 0;
   }
 
+  /* Adjust the SEARCH button font size */
+
   #search-start {
     font-size: 16px;
   }
 
+  /* SEARCH ENGINE CHOICES:
+  Reserve additional space inside the dialogue box
+  for the two research options. */
+
   .dialogue.game-prompt {
     padding-bottom: 100px;
   }
+
+  /* Position the choice buttons at the bottom of the viewport */
 
   #choices {
     position: fixed;
@@ -208,14 +270,21 @@
     bottom: 15px;
     width: 88%;
     gap: 8px;
+    justify-content: center;
     z-index: 5;
   }
+
+  /* Adapt the dimensions of the two research buttons */
 
   #ai-button,
   #open-button {
     width: 50%;
     font-size: 16px;
   }
+
+  /* NOTIFICATIONS:
+  Reduce the dimensions and typography of the notification
+  to adapt it to smaller screens. */
 
   .notification {
     width: 50%;
@@ -228,13 +297,20 @@
     box-sizing: border-box;
   }
 
+  /* Adjust the notification title size */
+
   .notification h1 {
     font-size: 16px;
   }
 
+  /* Reduce the spacing between notification paragraphs */
+
   .notification p {
     margin: 6px 0;
   }
+
+  /* Increase the minimum height of the OPEN MAIL button
+  to make it easier to activate on touchscreens. */
 
   #open-mail {
     font-size: 18px;
@@ -242,26 +318,48 @@
     min-height: 44px;
   }
 
+  /* SEARCH ENGINE NOTIFICATION:
+  The general sibling selectors specifically target
+  the notification following the search engine interface.
+
+  Its fixed position and higher z-index allow it to appear
+  above the other elements without being restricted
+  to the dimensions of the computer screen. */
+
   .search-background ~ .broswer-content ~ .notification {
     position: fixed;
+
+    /* Adapt the notification dimensions */
+
     width: 80%;
     max-width: 320px;
     padding: 12px;
     font-size: 14px;
+
+    /* Replace the original notification positioning */
+
     bottom: auto;
     right: auto;
     top: 25%;
     left: 50%;
     transform: translateX(-50%);
+
+    /* Keep the notification above the browser interface */
+
     box-sizing: border-box;
     z-index: 10;
   }
 
-  /* E-mail */
+  /* EMAIL INTERFACE:
+  Adapt the mailbox to the smaller computer screen.
+  The layout, typography and spacing are reduced
+  to preserve the structure of the email application. */
 
   .mail-background {
     background-size: contain;
   }
+
+  /* Resize and reposition the mailbox interface */
 
   .mail-content {
     top: 39.8%;
@@ -272,16 +370,22 @@
     font-size: 14px;
   }
 
+  /* Arrange the mailbox title and search field vertically */
+
   .mail-content header {
     flex-direction: column;
     gap: 5px;
     margin-bottom: 8px;
   }
 
+  /* Reduce the mailbox title size */
+
   .mail-content h1 {
     font-size: 22px;
     margin: 0;
   }
+
+  /* Adapt the search field to the available width */
 
   .mail-content input {
     width: 100%;
@@ -290,12 +394,18 @@
     font-size: 14px;
   }
 
+  /* MAIL NAVIGATION:
+  Reserve 30% of the layout for the navigation menu.
+  Reduce its spacing to leave more room for the email list. */
+
   .mail-menu {
     flex: 0 0 30%;
     min-width: 0;
     padding: 2px;
     box-sizing: border-box;
   }
+
+  /* Reduce the font size and spacing of the menu categories */
 
   .mail-menu h2 {
     font-size: 10px;
@@ -304,6 +414,7 @@
     width: 100%;
     box-sizing: border-box;
   }
+  /* Adapt the layout spacing between the menu and inbox */
 
   .mail-layout {
     display: flex;
@@ -313,10 +424,15 @@
     align-items: flex-start;
   }
 
+  /* Allow the inbox to occupy the remaining available space */
+
   .mail-list {
     flex: 1;
     min-width: 0;
   }
+
+  /* Arrange the sender and email preview vertically
+  to accommodate the reduced width of the inbox. */
 
   .mail-list article {
     flex-direction: column;
@@ -325,13 +441,22 @@
     gap: 2px;
   }
 
+  /* Adjust the sender's name size */
+
   .mail-list article h3 {
     font-size: 12px;
   }
 
+  /* Adjust the email preview size */
+
   .mail-list article p {
     font-size: 11px;
   }
+
+  /* OPENED EMAIL:
+  Allow the complete email to occupy the available mailbox area.
+  Vertical scrolling gives the player access to messages
+  that exceed the height of the interface. */
 
   .mail-open {
     position: absolute;
@@ -344,15 +469,22 @@
     z-index: 2;
   }
 
+  /* Reduce the size of the simulated website URLs */
+
   .link {
     font-size: 12px;
   }
+
+  /* Remove the original absolute positioning of the BACK TO INBOX
+  button so that it follows the email content naturally. */
 
   .back-button {
     position: static;
     transform: none;
     font-size: 14px;
   }
+
+  /* Adapt the content of both interactive emails */
 
   #fold-content,
   #ai-content {
@@ -363,18 +495,25 @@
     overflow-y: auto;
   }
 
+  /* Reduce the size and margins of the email headings */
+
   #fold-content h2,
   #ai-content h2 {
     font-size: 16px;
     margin: 4px 0;
   }
 
-  /* Social Media*/
+  /* SOCIAL MEDIA:
+  Maintain the same smartphone proportions used
+  in the delivery application. Resize the social media
+  feed to fit within the smartphone illustration. */
 
   .social-media-background {
     background-size: auto 70%;
     background-position: calc(50% + 2.5vh) center;
   }
+
+  /* Resize and reposition the social media interface */
 
   .social-media {
     top: 29%;
@@ -384,12 +523,18 @@
     max-width: 90%;
   }
 
+  /* Adapt the scrolling instruction to the smaller interface */
+
   .social-media .scroll-hint {
     font-size: 12px;
     margin: 4px 0;
   }
 
-  /* Talk to Yourself*/
+  /* TALK TO YOURSELF AND ENDING:
+  Preserve the proportions of the illustrations representing
+  the character's thoughts and the final scene.
+  The contain property prevents parts of the background
+  from being cropped on smaller screens. */
 
   .mind-background {
     background-size: contain;
@@ -397,12 +542,11 @@
     margin: 0;
   }
 
-  /* Home page */
+  /* ADDITIONAL HOME PAGE SETTINGS:
+  Adapt the background, headings and phone element
+  to the dimensions of smaller screens. */
 
-  .home {
-    background-size: contain;
-    background-position: center;
-  }
+  /* Adjust the main heading dimensions and alignment */
 
   .home h1 {
     font-size: 32px;
@@ -411,12 +555,16 @@
     top: 5%;
   }
 
+  /* Adjust the subtitle dimensions and alignment */
+
   .home h2 {
     font-size: 18px;
     width: 90%;
     text-align: center;
     top: 12%;
   }
+
+  /* Reposition and resize the phone element */
 
   .home .phone {
     left: 16%;
@@ -425,16 +573,25 @@
     height: 15.5%;
   }
 
+  /* ENDING TITLE:
+  Reposition the final title and subtitle over the resized
+  ending illustration. Reduce their font sizes to maintain
+  readability without exceeding the available screen width. */
+
   #ending-title {
     top: 27%;
     left: 53%;
     width: 95%;
   }
 
+  /* Reduce the main ending title size */
+
   #ending-title h1 {
     font-size: 28px;
     margin: 0;
   }
+
+  /* Reduce the final message size and spacing */
 
   #ending-title h2 {
     font-size: 16px;

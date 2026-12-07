@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,6 +38,8 @@
     />
   </head>
   <body>
+    <!-- Reuse the personal photograph from the first smartphone scene -->
+
     <!--Image widget for the home page-->
     <img
       id="photo-widget"
@@ -45,25 +47,50 @@
       alt="my friends are celebrating my birthday"
     />
 
+    <!-- Background illustration representing the smartphone home screen -->
+
     <div class="smartphone-background" id="smartphone-background"></div>
+
+    <!-- DIALOGUE BOX:
+    Contains the character's thoughts and the NEXT button.
+    JavaScript updates the text as the player progresses
+    through the dialogue sequence. -->
+
     <div class="dialogue">
       <p id="dialogue-text">I should talk to someone about this.</p>
 
       <button id="next-button">NEXT</button>
     </div>
 
-    <!-- Go to delivery App -->
+    <!-- PERSONALIZED NOTIFICATION:
+    The promotional message refers to the character's previous
+    interest in burgers. This suggests that the delivery app
+    has collected information about the character's preferences.
+    The notification is initially hidden through CSS. -->
+
     <div class="notification">
       <h1>That salad can wait… 🍔</h1>
       <p>
         You know you want a bacon double cheeseburger. Get $0 delivery fee on
         your burger order tonight.
       </p>
+
+      <!-- Allow the player to revisit the delivery application -->
+
       <a href="delivery.html"><button id="pixel-button">OPEN APP</button></a>
     </div>
 
     <script>
+      /* DATA COLLECTION PHASE:
+      sessionStorage stores the current phase of the game
+      across pages within the same browser tab.
+      Setting dataCollection to "true" allows the existing
+      delivery, social media, search engine and email pages
+      to display their alternative content and appearance. */
+
       sessionStorage.setItem("dataCollection", "true");
+
+      // Dialogues introducing the character's investigation
 
       let dialogues = [
         "I should talk to someone about this.",
@@ -71,7 +98,11 @@
         "Hmm... Let me check if my believe are right or wrong.",
       ];
 
+      // Start with the first dialogue in the array
+
       let dialogueIndex = 0;
+
+      // Access the HTML elements of the smartphone interface
 
       let Smartphone = document.getElementById("smartphone-background");
       let dialogueText = document.getElementById("dialogue-text");
@@ -80,19 +111,38 @@
       let notification = document.querySelector(".notification");
       let OpenAppButton = document.getElementById("pixel-button");
 
+      /* NOTIFICATION INTERACTION:
+      The appearance of the notification is synchronized
+      with the character's thoughts. The player must progress
+      through the dialogues before returning to the delivery app. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the displayed text
+
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
-          // Show the smartphone home page
+
+          // Reveal the notification at the second dialogue
+
           if (dialogueIndex === 1) {
             notification.style.display = "block";
+
+            // Prevent the player from opening the app immediately
+
             OpenAppButton.style.display = "none";
           }
+
+          // Reveal the OPEN APP button at the third dialogue
+
           if (dialogueIndex === 2) {
             OpenAppButton.style.display = "block";
           }
         }
+
+        // Hide the NEXT button at the end of the dialogue sequence
+
         if (dialogueIndex === dialogues.length - 1) {
           nextButton.style.display = "none";
         }

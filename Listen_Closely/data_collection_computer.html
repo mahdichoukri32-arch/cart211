@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,7 +38,19 @@
     />
   </head>
   <body>
+    <!-- COMPUTER BACKGROUND:
+    Unlike the smartphone applications, the computer's home screen
+    retains its original appearance during the second phase.
+    This creates uncertainty about whether the other platforms
+    have also been affected. -->
+
     <div class="computer-background" id="computer-background"></div>
+
+    <!-- DIALOGUE BOX:
+    Contains the character's thoughts while investigating
+    whether the computer has been affected by the same changes
+    observed on the smartphone. -->
+
     <div class="dialogue">
       <p id="dialogue-text">
         I don't know, it look like a virus is taking over everything that I
@@ -48,12 +60,27 @@
       <button id="next-button">NEXT</button>
     </div>
 
+    <!-- BROWSER INTERACTION:
+    Reuse the interactive browser area from the first computer scene.
+    JavaScript reveals it at the end of the dialogue sequence. -->
+
     <div id="search-engine">
       <button id="pixel-button" class="pixel-button">OPEN BROWSER</button>
     </div>
 
     <script>
+      /* DATA COLLECTION PHASE:
+      Maintain the second phase of the game through sessionStorage.
+      When the player returns to the search engine and mailbox,
+      these pages will display their alternative content
+      and visual appearance. */
+
       sessionStorage.setItem("dataCollection", "true");
+
+      /* DIALOGUE SYSTEM:
+      The dialogues express the character's growing uncertainty.
+      Although the computer appears unchanged, the character
+      decides to investigate the search engine again. */
 
       let dialogues = [
         "I don't know, it look like a virus is taking over everything that I know.",
@@ -61,7 +88,11 @@
         "Let me open the browser. I want to see if anything has changed.",
       ];
 
+      // Start with the first dialogue in the array
+
       let dialogueIndex = 0;
+
+      // Access the HTML elements of the computer interface
 
       let dialogueText = document.getElementById("dialogue-text");
       let nextButton = document.getElementById("next-button");
@@ -69,17 +100,32 @@
       let Broswer = document.getElementById("search-engine");
       let OpenAppButton = document.getElementById("pixel-button");
 
+      /* COMPUTER INTERACTION:
+      The NEXT button allows the player to progress through
+      the character's thoughts. Unlike the first computer scene,
+      the background image does not change during this sequence. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
+
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the displayed text
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
 
+          // Hide the NEXT button and reveal the browser interaction
           if (dialogueIndex === dialogues.length - 1) {
             nextButton.style.display = "none";
             Broswer.style.display = "block";
           }
         }
       });
+
+      /* RETURN TO THE SEARCH ENGINE:
+      Redirect the player to the existing search engine page.
+      The stored dataCollection value allows that page
+      to display its second version. */
+
       OpenAppButton.addEventListener("click", function () {
         window.location.href = "search_engine.html";
       });

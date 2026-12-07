@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,13 +38,32 @@
     />
   </head>
   <body>
+    <!-- Background illustration representing the character's computer -->
+
     <div class="mail-background" id="mail-background"></div>
+
+    <!-- EMAIL INTERFACE:
+    This container recreates the appearance of a mailbox.
+    It groups the search bar, navigation menu, inbox
+    and individual email messages. -->
+
     <div class="mail-content">
+      <!-- Mailbox title and simulated search field -->
+
       <header>
         <h1>Mailbox</h1>
         <input type="text" placeholder="⌕ Search mail" />
       </header>
+
+      <!-- MAIL LAYOUT:
+      The layout separates the navigation menu from
+      the inbox and the opened email messages. -->
+
       <div class="mail-layout">
+        <!-- MAIL MENU:
+        These categories simulate the navigation menu
+        of a conventional email application. -->
+
         <aside class="mail-menu">
           <h2>Inbox(150)</h2>
           <h2>Sent</h2>
@@ -52,23 +71,44 @@
           <h2>Spam(90)</h2>
           <h2>Trash</h2>
         </aside>
+
+        <!-- INBOX:
+        Each article represents an email containing
+        a sender's name and a preview of the message.
+        The unread class distinguishes the two interactive emails
+        from the other messages in the inbox. -->
+
         <section class="mail-list">
+          <!-- First interactive email: The Fold Line -->
+
           <article class="unread" id="fold-mail">
             <h3>● The Fold Line</h3>
             <p>Design trends selected just for you</p>
           </article>
+
+          <!-- Professional email concerning the character's project -->
+
           <article>
             <h3>Design Studio</h3>
             <p>Project deadline reminder</p>
           </article>
+
+          <!-- Second interactive email: Waterwolf AI -->
+
           <article class="unread" id="ai-mail">
             <h3>● Waterwolf AI</h3>
             <p>We already know what you're looking for.</p>
           </article>
+
+          <!-- Promotional email from the delivery application -->
+
           <article>
             <h3>Crave It</h3>
             <p>Discover our latest offers</p>
           </article>
+
+          <!-- Additional emails simulate the character's everyday life -->
+
           <article>
             <h3>Alexender Brown</h3>
             <p>
@@ -88,44 +128,75 @@
             </p>
           </article>
         </section>
+
+        <!-- END OF INBOX -->
+
+        <!-- THE FOLD LINE EMAIL:
+        This section contains the complete message from the website.
+        Its personalized recommendations establish a connection
+        with the character's previous research.
+        The section remains hidden until the player opens the email. -->
+
         <section class="mail-open" id="fold-content" style="display: none">
           <h2 class="mail-title">The Fold Line</h2>
           <h3 class="mail-title">Design trends selected just for you</h3>
+
+          <!-- Email content modified during the data collection phase -->
           <p class="mail-text">
             We've selected the latest design trends based on your interests.
             Subscribe now to receive personalized recommendations for your next
             project
           </p>
           <p class="link">https://www.thefoldline.com/design.com</p>
+          <!-- Return to the inbox -->
           <button class="back-button" id="back-fold">BACK TO INBOX</button>
         </section>
+
+        <!-- WATERWOLF AI EMAIL:
+        This message introduces an update to the fictional AI assistant.
+        During the second phase, JavaScript replaces its content
+        to reveal how the character's personal data has been used. -->
+
         <section class="mail-open" id="ai-content" style="display: none">
           <h2 class="mail-title">Waterwolf AI</h2>
           <h3 class="mail-title">Design Tool research</h3>
+
+          <!-- Original message from the AI platform -->
           <p class="mail-text">
             New update on our ai model! It's more performant and generate design
             more faster.
           </p>
-
           <p class="link">https://www.waterwolfai.com/design.com</p>
+
+          <!-- Return to the inbox -->
           <button class="back-button" id="back-ai">BACK TO INBOX</button>
         </section>
       </div>
     </div>
-    <!-- Vi
-     sual novel dialogue box-->
+    <!-- END OF EMAIL INTERFACE -->
+
+    <!-- DIALOGUE BOX:
+    Displays the character's thoughts and reactions
+    while exploring the mailbox. The NEXT button
+    allows the player to progress through the narrative. -->
+
     <div class="dialogue">
       <p id="dialogue-text">Oh, a new notification what this is ?</p>
 
-      <!--Character's thoughts and NEXT button-->
       <button id="next-button">NEXT</button>
     </div>
 
-    <!--Java Script code-->
     <script>
+      /* GAME PHASE:
+      sessionStorage allows me to reuse the same mailbox
+      during both phases of the game. The opened email messages,
+      dialogues and visual appearance change depending
+      on the stored dataCollection value. */
+
       const dataCollection =
         sessionStorage.getItem("dataCollection") === "true";
 
+      // Dialogues for the first visit to the mailbox
       let dialogues = [
         "Oh, a new notification what this is ?",
         "Two new emails? Let me see.",
@@ -133,83 +204,138 @@
         "That's great, I have new tool to developp my research. \nI feel weird out, how they know that well what I want ?",
       ];
 
+      // Start with the first dialogue in the array
       let dialogueIndex = 0;
 
+      // Access the dialogue elements and the inbox
       const dialogueText = document.getElementById("dialogue-text");
       const nextButton = document.getElementById("next-button");
       const mailList = document.querySelector(".mail-list");
 
+      // Access the two interactive emails in the inbox
       const foldMail = document.getElementById("fold-mail");
       const aiMail = document.getElementById("ai-mail");
 
+      // Access the complete content of each interactive email
       const foldContent = document.getElementById("fold-content");
       const aiContent = document.getElementById("ai-content");
 
+      // Access the buttons used to return to the inbox
       const backFold = document.getElementById("back-fold");
       const backAi = document.getElementById("back-ai");
 
+      // Additional reference to the inbox
       const backMail = document.querySelector(".mail-list");
 
+      /* DATA COLLECTION PHASE:
+      During the second visit, the mailbox reveals how
+      the character's previous online interactions have been tracked.
+      The promotional messages become more explicit about
+      the collection and use of personal information. */
+
       if (dataCollection === true) {
+        // Replace the original dialogue sequence
         dialogues = [
           "Okay, that's enough. Even my mailbox is corrupted.",
           "I have to read these mails.",
           "They're the reason everything has gone wrong.",
           "What are they talking about ?!",
         ];
+
+        // Display the first dialogue of the second phase
         dialogueText.textContent = dialogues[0];
 
+        // Modify the subject of The Fold Line email
         foldContent.querySelector("h3").textContent =
           "Your activity has been successfully tracked.";
 
+        // Modify the subject of the Waterwolf AI email
         aiContent.querySelector("h3").textContent =
           "Your personal profile is ready.";
+
+        /* PERSONALIZED EMAIL CONTENT:
+        The Fold Line reveals that the character's preferences
+        have already been collected, without requiring
+        an explicit subscription. */
 
         foldContent.querySelector(".mail-text").textContent =
           "Your activity has been successfully tracked.\n\nWe already know your preferences.\n\nThere is no need to subscribe.";
 
+        /* AI AND PERSONAL DATA:
+        The message reveals how the character's searches,
+        clicks and interactions contribute to the AI model.
+        This reinforces the project's theme of digital surveillance
+        and questions the user's awareness of data collection. */
+
         aiContent.querySelector(".mail-text").textContent =
           "Your personal data has helped us improve our AI model.\n\nEvery search, click, and interaction makes our predictions more accurate.\n\nThank you for sharing your information, whether you intended to or not.";
 
+        // Activate the alternative visual appearance through CSS
         document.body.classList.add("data-collection");
       }
 
+      /* DIALOGUE AND NAVIGATION:
+      The NEXT button controls the progression of the dialogues.
+      At the end of the sequence, the destination depends
+      on the current phase of the visual novel. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the displayed text
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
 
+          // Change the button text at the end of the dialogue sequence
           if (dialogueIndex === dialogues.length - 1) {
             nextButton.textContent = "CONTINUE →";
           }
         } else {
+          // Redirect the player to the ending during the second phase
           if (dataCollection === true) {
             window.location.href = "ending.html";
           } else {
+            // Continue to social media during the first phase
             window.location.href = "social_media.html";
           }
         }
       });
 
+      /* OPEN THE FOLD LINE EMAIL:
+      Hide the inbox and reveal the complete email message.
+      Update the dialogue to express the character's reaction
+      to the personalized information. */
+
       foldMail.addEventListener("click", function () {
         mailList.style.display = "none";
         foldContent.style.display = "block";
 
+        // Display the character's reaction
         dialogueText.textContent = "Wait... How did they know?";
       });
+
+      /* OPEN THE WATERWOLF AI EMAIL:
+      Reuse the same interaction to display the second email
+      and introduce another reaction from the character. */
 
       aiMail.addEventListener("click", function () {
         mailList.style.display = "none";
         aiContent.style.display = "block";
 
+        // Display the character's reaction
         dialogueText.textContent = "How does it already know !?";
       });
+
+      /* RETURN TO INBOX:
+      Both BACK TO INBOX buttons hide the opened message
+      and restore the original list of emails. */
 
       backFold.addEventListener("click", function () {
         foldContent.style.display = "none";
         mailList.style.display = "flex";
       });
 
+      // Return to the inbox from the Waterwolf AI email
       backAi.addEventListener("click", function () {
         aiContent.style.display = "none";
         mailList.style.display = "flex";

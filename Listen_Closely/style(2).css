@@ -1,4 +1,7 @@
-/* Main page background*/
+/* GENERAL PAGE SETTINGS:
+Maintain the black background and the custom eye cursor
+introduced in the previous scenes. */
+
 body {
   background-color: #000;
 
@@ -11,19 +14,34 @@ body {
     crosshair;
 }
 
+/* SMARTPHONE BACKGROUND:
+The illustration provides the visual structure of the device.
+The delivery app interface is positioned over this background. */
+
 .delivery-background {
   position: fixed;
   inset: 0;
   z-index: -1;
 
+  /* Background image settings */
+
   background-image: url("image/Smartphone_Delivery_App.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover; /* contain */
+
+  /* Preserve the pixel art appearance */
+
   image-rendering: pixelated;
 }
 
+/* DELIVERY APP HOME SCREEN:
+The container is positioned inside the smartphone illustration.
+Flexbox centers the title, description and restaurant button. */
+
 #delivery-home {
+  /* Position and dimensions */
+
   position: absolute;
   top: 20%;
   left: 48%;
@@ -32,13 +50,19 @@ body {
   padding: 10px;
   box-sizing: border-box;
 
+  /* Arrange and center the content vertically */
+
   height: 68vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 
+  /* Display the home screen above the restaurant interface */
+
   z-index: 2;
+
+  /* Background, border and typography */
 
   background-color: rgb(1, 11, 19);
   border: 2px solid rgb(0, 0, 0);
@@ -46,21 +70,29 @@ body {
   font-family: "Tiny5", serif;
 }
 
-/* Scrollable restaurant list*/
+/* SCROLLABLE RESTAURANT LIST:
+The list occupies the available space inside the application.
+Vertical scrolling allows the player to discover all restaurants
+without extending the interface beyond the smartphone screen. */
 
 .restaurant-list {
   width: 95%;
   flex: 1;
   min-height: 0;
+
+  /* Enable vertical scrolling and prevent horizontal scrolling */
+
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
+
+  /* Customize the scrollbar to match the application */
 
   scrollbar-width: thin;
   scrollbar-color: #ff0077 #001627;
 }
 
-/* Scroll instruction*/
+/* Visual instruction encouraging the player to scroll */
 
 .scroll-hint {
   color: rgb(255, 0, 81);
@@ -69,19 +101,28 @@ body {
   text-align: center;
 }
 
-/* Delivery app positioning and design*/
+/* DELIVERY APP INTERFACE:
+Use the same position and dimensions as the home screen
+to create a continuous transition between the two interfaces. */
 
 .delivery-content {
+  /* Position and dimensions */
+
   position: absolute;
   top: 20%;
   left: 48%;
   transform: translate(-50%);
   width: 30%;
   height: 68vh;
+
+  /* Arrange the content vertically */
+
   display: flex;
   flex-direction: column;
   padding: 10px;
   box-sizing: border-box;
+
+  /* Background, border and typography */
 
   background-color: rgb(1, 11, 19);
   border: 2px solid rgb(0, 0, 0);
@@ -89,7 +130,9 @@ body {
   font-family: "Tiny5", serif;
 }
 
-/* Restaurant cards*/
+/* RESTAURANT CARDS:
+Each card groups a restaurant name, an illustration and
+promotional information. Borders and margins separate the cards. */
 
 .restaurant {
   background: rgb(1, 22, 39);
@@ -99,9 +142,13 @@ body {
   margin-bottom: 8px;
 }
 
+/* Spacing above the restaurant names */
+
 .restaurant h3 {
   margin-top: 8px;
 }
+
+/* Restaurant illustrations with a consistent size */
 
 #restaurant-image {
   width: 250px;
@@ -109,24 +156,34 @@ body {
   image-rendering: pixelated;
 }
 
-/* Limited-time offer */
+/* LIMITED-TIME OFFER:
+Use bold red text to attract the player's attention
+and simulate the urgency of a promotional offer. */
 
 .limited-offer {
   color: rgb(255, 0, 34);
   font-weight: bold;
 }
 
-/* Visual novel dialogue box*/
+/* DIALOGUE BOX:
+The fixed position keeps the character's thoughts visible
+at the bottom of the screen throughout the interaction. */
 
 .dialogue {
+  /* Position and horizontal alignment */
+
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Dimensions and spacing */
+
   width: 60%;
   padding: 12px 20px;
   box-sizing: border-box;
+
+  /* Background, border and typography */
 
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
@@ -135,9 +192,13 @@ body {
   font-family: "Tiny5", serif;
 }
 
+/* Preserve line breaks introduced in the JavaScript dialogues */
+
 #dialogue-text {
   white-space: pre-line;
 }
+
+/* Hide the eye icon until the player reaches a choice */
 
 #game-eye {
   display: none;
@@ -145,6 +206,11 @@ body {
   height: auto;
   image-rendering: pixelated;
 }
+
+/* GAME PROMPT:
+JavaScript adds the game-prompt class when the player
+needs to make a decision. The different colours distinguish
+the interactive question from the character's usual thoughts. */
 
 .dialogue.game-prompt {
   background-color: rgb(255, 0, 119);
@@ -154,21 +220,36 @@ body {
   text-align: center;
 }
 
+/* Reveal the eye icon when the game-prompt class is active */
+
 .dialogue.game-prompt #game-eye {
   display: block;
 }
 
+/* NEXT BUTTON:
+Maintain the visual identity of the navigation buttons
+throughout the visual novel. */
+
 #next-button {
+  /* Colours and border */
+
   background-color: rgb(255, 0, 119);
   color: rgb(0, 255, 213);
   border: 3px solid rgb(216, 2, 102);
+
+  /* Font and spacing */
   font-family: "Tiny5", serif;
   font-size: 20px;
   padding: 5px 15px;
+
+  /* Closed eye cursor */
+
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Change the colours and add a shadow on hover */
 
 #next-button:hover {
   background-color: rgb(0, 255, 213);
@@ -176,9 +257,13 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
-/* Purchase button and hover effects */
+/* PLAYER CHOICES:
+The container remains hidden until JavaScript displays
+the two options at the end of the first dialogue sequence. */
 
 #choices {
+  /* Position the choices near the dialogue box */
+
   display: none;
   position: absolute;
   top: 85%;
@@ -187,15 +272,17 @@ body {
   gap: 15px;
 }
 
+/* ORDER BUTTON */
+
 #order-button {
-  /*Font*/
+  /* Font and text appearance */
 
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
@@ -203,11 +290,15 @@ body {
   cursor: pointer;
 }
 
+/* Visual feedback when hovering over the order button */
+
 #order-button:hover {
   background-color: rgb(0, 255, 213);
   color: rgb(255, 0, 119);
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
+
+/* Closed eye cursor on hover */
 
 #order-button:hover {
   cursor:
@@ -215,15 +306,19 @@ body {
     crosshair;
 }
 
+/* RESTAURANT LIST BUTTON:
+Reuse the same visual style as the other interactive buttons
+to maintain consistency throughout the game. */
+
 #restaurant-button {
-  /*Font*/
+  /* Font and text appearance */
 
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
@@ -231,11 +326,15 @@ body {
   cursor: pointer;
 }
 
+/* Visual feedback on hover */
+
 #restaurant-button:hover {
   background-color: rgb(0, 255, 213);
   color: rgb(255, 0, 119);
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
+
+/* Closed eye cursor on hover */
 
 #restaurant-button:hover {
   cursor:
@@ -243,7 +342,13 @@ body {
     crosshair;
 }
 
-/* Data Collection Phase*/
+/* DATA COLLECTION PHASE:
+JavaScript adds the data-collection class to the body.
+These selectors modify the original interface without
+requiring a separate stylesheet or HTML page.
+The red colours create a more disturbing atmosphere. */
+
+/* Modify the application colours during the second phase */
 
 .data-collection #delivery-home,
 .data-collection .delivery-content {
@@ -251,10 +356,17 @@ body {
   color: #ff334d;
 }
 
+/* Modify the restaurant cards */
+
 .data-collection .restaurant {
   background-color: #410013;
   border-color: #ff0022;
 }
+
+/* ALTERNATIVE CURRENCY:
+The eye icon represents personal information as payment.
+Its dimensions and vertical alignment allow it to appear
+alongside the numerical prices. */
 
 .eye-price {
   width: 25px;
@@ -263,15 +375,19 @@ body {
   image-rendering: pixelated;
 }
 
+/* SAVE BUTTON:
+Use the same appearance as the order button so that
+both choices have a consistent visual presentation. */
+
 #save-button {
-  /*Font*/
+  /* Font and text appearance */
 
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
@@ -279,17 +395,23 @@ body {
   cursor: pointer;
 }
 
+/* Visual feedback on hover */
+
 #save-button:hover {
   background-color: rgb(0, 255, 213);
   color: rgb(255, 0, 119);
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* Closed eye cursor on hover */
+
 #save-button:hover {
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Allow buttons to inherit the cursor style */
 
 button {
   cursor: inherit;

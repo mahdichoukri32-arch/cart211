@@ -1,38 +1,60 @@
-/* Main page background*/
+/* GENERAL PAGE SETTINGS:
+Maintain the black background and custom eye cursor
+used throughout the visual novel. */
+
 body {
   background-color: #000;
   margin: 0;
   width: 100%;
   height: 100vh;
+
+  /* Custom cursor */
+
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
 }
 
+/* MIND BACKGROUND:
+The illustration represents the character's inner thoughts.
+It creates a visual transition between the digital platforms
+and the character's personal reflection. */
+
 .mind-background {
+  /* Position the illustration behind the dialogue box */
+
   position: fixed;
   inset: 0;
   z-index: -1;
 
+  /* Background image settings */
   background-image: url("image/Your_Mind.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
+
+  /* Preserve the pixel art appearance */
   image-rendering: pixelated;
 }
 
-/* Visual novel dialogue box*/
+/* DIALOGUE BOX:
+Maintain the same dialogue interface used in previous scenes.
+The fixed position keeps the character's thoughts visible
+at the bottom of the browser window. */
 
 .dialogue {
+  /* Position and horizontal alignment */
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Dimensions and spacing */
   width: 60%;
   padding: 12px 20px;
   box-sizing: border-box;
 
+  /* Background, border and typography */
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
   color: rgb(255, 0, 81);
@@ -40,27 +62,42 @@ body {
   font-family: "Tiny5", serif;
 }
 
+/* Preserve line breaks introduced in the JavaScript dialogues */
+
 #dialogue-text {
   white-space: pre-line;
 }
 
+/* NEXT BUTTON:
+Reuse the navigation button design introduced
+in the previous scenes of the visual novel. */
+
 #next-button {
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   color: rgb(0, 255, 213);
   border: 3px solid rgb(216, 2, 102);
+
+  /* Font and spacing */
   font-family: "Tiny5", serif;
   font-size: 20px;
   padding: 5px 15px;
+
+  /* Closed eye cursor */
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Reverse the colours and add a shadow on hover */
 
 #next-button:hover {
   background-color: rgb(0, 255, 213);
   color: rgb(255, 0, 119);
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
+
+/* Allow buttons to inherit the cursor style */
 
 button {
   cursor: inherit;

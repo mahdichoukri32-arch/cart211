@@ -1,52 +1,88 @@
+/* GENERAL PAGE SETTINGS:
+Maintain the black background and the custom eye cursor
+introduced in the previous scenes. */
+
 body {
   background-color: #000;
   margin: 0;
   width: 100%;
   height: 100vh;
+
+  /* Custom cursor */
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
 }
 
+/* COMPUTER BACKGROUND:
+The illustration represents the character's computer.
+JavaScript replaces the background image as the player
+progresses through the dialogue sequence. */
+
 .computer-background {
+  /* Position the illustration behind the interactive elements */
+
   position: fixed;
   inset: 0;
   z-index: -1;
+
+  /* Background image settings */
 
   background-image: url("image/Computer.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
+
+  /* Preserve the pixel art appearance */
+
   image-rendering: pixelated;
 }
 
+/* DIALOGUE BOX:
+Maintain the same dialogue interface used in the smartphone
+scenes to create visual consistency throughout the game. */
+
 .dialogue {
+  /* Position and horizontal alignment */
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Dimensions and spacing */
   width: 60%;
   padding: 12px 20px;
   box-sizing: border-box;
 
+  /* Background, border and typography */
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
   color: rgb(255, 0, 81);
   font-family: "Tiny5", serif;
 }
 
+/* NEXT BUTTON:
+Reuse the navigation button design introduced
+in the previous scenes of the visual novel. */
+
 #next-button {
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   color: rgb(0, 255, 213);
   border: 3px solid rgb(216, 2, 102);
+
+  /* Font and spacing */
   font-family: "Tiny5", serif;
   font-size: 20px;
   padding: 5px 15px;
+
+  /* Closed eye cursor */
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Reverse the colours and add a shadow on hover */
 
 #next-button:hover {
   background-color: rgb(0, 255, 213);
@@ -54,42 +90,55 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* BROWSER INTERACTION:
+The container creates an interactive area over the browser
+icon in the computer illustration. JavaScript reveals
+this area at the end of the dialogue sequence. */
+
 #search-engine {
+  /* Initially hide the interactive area */
   display: none;
   position: absolute;
 
+  /* Position the interactive area over the browser icon */
   left: 55.5%;
   top: 80%;
 
+  /* Define the dimensions of the interactive area */
   width: 5.3%;
   height: 6.5%;
 
+  /* Border and cursor */
   border: none;
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
 
+/* OPEN BROWSER BUTTON:
+The button appears above the browser icon when the player
+moves the cursor over the interactive area. */
+
 .pixel-button {
   display: none;
-  /*Position*/
 
+  /* Position the button above the interactive area */
   position: absolute;
   left: 50%;
   bottom: 100%;
   top: auto;
   transform: translateX(-50%);
 
+  /* Prevent the button text from wrapping */
   white-space: nowrap;
 
-  /*Font*/
-
+  /* Font and text appearance */
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
@@ -97,22 +146,35 @@ body {
   cursor: pointer;
 }
 
+/* HOVER EFFECT:
+Reverse the button colours and add a solid shadow
+to provide visual feedback to the player. */
+
 .pixel-button:hover {
   background-color: rgb(0, 255, 213);
   color: rgb(255, 0, 119);
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* Replace the cursor with the closed eye icon on hover */
 .pixel-button:hover {
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
 
+/* REVEAL THE OPEN BROWSER BUTTON:
+The hover pseudo-class displays the button when the player
+moves the cursor over the browser area.
+The focus-within pseudo-class also displays it when
+an element inside the container receives focus. */
+
 #search-engine:hover #pixel-button,
 #search-engine:focus-within #pixel-button {
   display: block;
 }
+
+/* Allow buttons to inherit the cursor style */
 
 button {
   cursor: inherit;

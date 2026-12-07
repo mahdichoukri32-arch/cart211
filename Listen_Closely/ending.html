@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,7 +38,17 @@
     />
   </head>
   <body>
+    <!-- MIND BACKGROUND:
+    Reuse the illustration from the character's previous reflection.
+    JavaScript replaces this background with the final illustration
+    at the end of the dialogue sequence. -->
+
     <div class="mind-background" id="mind-background"></div>
+
+    <!-- FINAL DIALOGUE:
+    The character realizes that their concerns about digital
+    surveillance were justified. However, this realization
+    introduces another problem: their dependence on technology. -->
 
     <div class="dialogue">
       <p id="dialogue-text">So I'm not crazy! They are listening to me.</p>
@@ -46,14 +56,31 @@
       <button id="next-button">NEXT</button>
     </div>
 
+    <!-- ENDING TITLE:
+    The title of the visual novel returns at the end of the game.
+    The subtitle refers to the opening screen but emphasizes
+    that the surveillance continues despite the character's awareness.
+    This section remains hidden until the final dialogue. -->
+
     <div id="ending-title">
       <h1>Listen, Closely!</h1>
       <h2>Someone is still listening.</h2>
     </div>
 
     <script>
+      // Access the background illustration and the ending title
       const Ending = document.getElementById("mind-background");
       const endingTitle = document.getElementById("ending-title");
+
+      /* FINAL REFLECTION:
+      The dialogues explore the contradiction between the character's
+      desire to escape digital surveillance and their dependence
+      on electronic devices for everyday activities.
+
+      Despite becoming aware of the collection of personal data,
+      the character decides to return to work. This unresolved
+      situation encourages the player to reflect on their own
+      relationship with technology. */
 
       let dialogues = [
         " So I'm not crazy! They are listening to me.",
@@ -67,19 +94,36 @@
         "I'll think about that later. For now, I have to get back to my research. It's due tonight.",
       ];
 
+      // Start with the first dialogue in the array
       let dialogueIndex = 0;
 
+      // Access the dialogue text and navigation button
       let dialogueText = document.getElementById("dialogue-text");
       let nextButton = document.getElementById("next-button");
 
+      /* ENDING SEQUENCE:
+      The NEXT button allows the player to progress through
+      the character's final thoughts. Once the last dialogue
+      is reached, the interface reveals the final illustration
+      and the title of the visual novel. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the displayed text
+
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
 
+          // Trigger the ending when the final dialogue is reached
           if (dialogueIndex === dialogues.length - 1) {
+            // Hide the NEXT button to conclude the interaction
             nextButton.style.display = "none";
+
+            // Replace the original background with the ending illustration
             Ending.style.backgroundImage = 'url("image/Ending.png")';
+
+            // Reveal the title and final message
             endingTitle.style.display = "block";
           }
         }

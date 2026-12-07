@@ -1,3 +1,8 @@
+/* GENERAL PAGE SETTINGS:
+The body occupies the entire browser window.
+The custom eye cursor maintains the visual identity
+introduced on the home page. */
+
 body {
   background-color: #000;
 
@@ -5,47 +10,114 @@ body {
 
   width: 100%;
   height: 100vh;
+
+  /* Custom cursor */
+
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
 }
 
+/* SMARTPHONE BACKGROUND:
+The illustration represents the character's smartphone.
+JavaScript replaces the background image as the player
+progresses through the dialogue sequence. */
+
 .smartphone-background {
+  /* Position the illustration behind the interactive elements */
+
   position: fixed;
   inset: 0;
   z-index: -1;
+
+  /* Background image settings */
 
   background-image: url("image/Smartphone.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
+
+  /* Preserve the pixel art appearance */
+
   image-rendering: pixelated;
 }
 
+/* PHOTO WIDGET:
+The personal photograph makes the smartphone interface
+feel more familiar and introduces an element of the
+character's personal life. */
+
 #photo-widget {
+  /* Hide the photograph until JavaScript reveals it */
+
   display: none;
   position: absolute;
 
+  /* Widget dimensions */
+
   width: 420px;
   height: 220px;
+
+  /* Position the photograph over the smartphone illustration */
 
   top: 32%;
   left: 48%;
   transform: translate(-50%, -50%);
 
+  /* Fill the widget while preserving the image proportions */
+
   object-fit: cover;
   image-rendering: pixelated;
 }
 
+/* DELIVERY APP INTERACTION:
+This container creates an interactive area over the delivery
+app icon in the smartphone illustration.
+JavaScript reveals this area at the end of the dialogue sequence. */
+
+#delivery-app {
+  /* Initially hide the interactive area */
+
+  display: none;
+  position: absolute;
+
+  /* Position the interactive area over the app icon */
+
+  top: 40%;
+  left: 47.5%;
+
+  /* Define the dimensions of the interactive area */
+
+  width: 110px;
+  height: 110px;
+}
+
+/* DIALOGUE BOX:
+The dialogue box displays the character's thoughts.
+Its fixed position keeps it visible at the bottom of the screen
+throughout the different smartphone interactions. */
+
 .dialogue {
+  /* Position the dialogue box at the bottom of the screen */
+
   position: fixed;
   bottom: 0;
   left: 50%;
+
+  /* Center the dialogue box horizontally */
+
   transform: translateX(-50%);
+
+  /* Dimensions and spacing */
 
   width: 60%;
   padding: 12px 20px;
+
+  /* Include padding and borders within the defined width */
+
   box-sizing: border-box;
+
+  /* Background colour, border and typography */
 
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
@@ -54,39 +126,14 @@ body {
   font-family: "Tiny5", serif;
 }
 
-#next-button {
-  background-color: rgb(255, 0, 119);
-  color: rgb(0, 255, 213);
-  border: 3px solid rgb(216, 2, 102);
-  font-family: "Tiny5", serif;
-  font-size: 20px;
-  padding: 5px 15px;
-  cursor:
-    url("image/Close_eye.png") 0 0,
-    crosshair;
-}
-
-#next-button:hover {
-  background-color: rgb(0, 255, 213);
-  color: rgb(255, 0, 119);
-  box-shadow: 5px 5px 0 rgb(216, 2, 102);
-}
-
-#delivery-app {
-  display: none;
-  position: absolute;
-
-  top: 40%;
-  left: 47.5%;
-
-  width: 110px;
-  height: 110px;
-}
+/* OPEN APP BUTTON:
+The button remains hidden until the player interacts
+with the delivery app area. */
 
 #pixel-button {
   display: none;
 
-  /*Position*/
+  /* Position the button inside the interactive area */
 
   position: absolute;
   display: none;
@@ -94,21 +141,27 @@ body {
   top: 50%;
   transform: translateX(-50%);
 
-  /*Font*/
+  /* Font and text appearance */
 
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
+
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
-  /*Cursor*/
+  /* Cursor and text behaviour */
+
   cursor: pointer;
   white-space: nowrap;
 }
+
+/* HOVER EFFECT:
+Reverse the button colours and add a solid shadow
+to provide visual feedback to the player. */
 
 #pixel-button:hover {
   background-color: rgb(0, 255, 213);
@@ -116,16 +169,58 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* Replace the open eye cursor with a closed eye on hover */
+
 #pixel-button:hover {
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
 
+/* NEXT BUTTON:
+The button allows the player to progress through the dialogues.
+Its colours and typography maintain the retro video game aesthetic. */
+
+#next-button {
+  /* Button colours and border */
+
+  background-color: rgb(255, 0, 119);
+  color: rgb(0, 255, 213);
+  border: 3px solid rgb(216, 2, 102);
+
+  /* Font and spacing */
+
+  font-family: "Tiny5", serif;
+  font-size: 20px;
+  padding: 5px 15px;
+
+  /* Use the closed eye cursor over the button */
+
+  cursor:
+    url("image/Close_eye.png") 0 0,
+    crosshair;
+}
+
+/* Change the colours and add a shadow when hovering over NEXT */
+
+#next-button:hover {
+  background-color: rgb(0, 255, 213);
+  color: rgb(255, 0, 119);
+  box-shadow: 5px 5px 0 rgb(216, 2, 102);
+}
+
+/* REVEAL THE OPEN APP BUTTON:
+The hover pseudo-class displays the button when the player
+moves the cursor over the delivery app area.
+The focus-within pseudo-class also displays it when
+an element inside the container receives focus. */
+
 #delivery-app:hover #pixel-button,
 #delivery-app:focus-within #pixel-button {
   display: block;
 }
+
+/* Allow buttons to inherit the cursor style */
 
 button {
   cursor: inherit;

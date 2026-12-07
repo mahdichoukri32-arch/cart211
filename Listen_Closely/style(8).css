@@ -1,3 +1,7 @@
+/* GENERAL PAGE SETTINGS:
+Maintain the black background and the custom eye cursor
+introduced in the previous scenes. */
+
 body {
   background-color: #000;
 
@@ -5,75 +9,133 @@ body {
 
   width: 100%;
   height: 100vh;
+
+  /* Custom cursor */
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
 }
 
+/* SMARTPHONE BACKGROUND:
+Reuse the smartphone home screen illustration to maintain
+visual continuity between the two phases of the game. */
+
 .smartphone-background {
+  /* Position the illustration behind the interactive elements */
+
   position: fixed;
   inset: 0;
   z-index: -1;
+
+  /* Background image settings */
 
   background-image: url("image/Smartphone_Home_Page.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
+
+  /* Preserve the pixel art appearance */
+
   image-rendering: pixelated;
 }
+
+/* PHOTO WIDGET:
+Unlike the first smartphone scene, the personal photograph
+is already visible when the player enters this page.
+The original dimensions and position are maintained. */
 
 #photo-widget {
   display: block;
   position: absolute;
 
+  /* Display the photograph above the background */
+
   z-index: 1;
+
+  /* Widget dimensions */
 
   width: 420px;
   height: 220px;
+
+  /* Position the photograph over the smartphone illustration */
 
   top: 32%;
   left: 48%;
   transform: translate(-50%, -50%);
 
+  /* Fill the widget while preserving the image proportions */
+
   object-fit: cover;
   image-rendering: pixelated;
 }
 
+/* PERSONALIZED NOTIFICATION:
+The red background creates a visual contrast with the
+original smartphone interface and draws the player's attention.
+The notification appears during the dialogue sequence
+to simulate receiving a message from the delivery application. */
+
 .notification {
+  /* Background colour and box sizing */
+
   background-color: #ff0022;
   box-sizing: border-box;
+
+  /* Position the notification over the smartphone screen */
 
   position: absolute;
   top: 28%;
   left: 48%;
   transform: translate(-50%, -50%);
 
+  /* Dimensions and spacing */
+
   width: 400px;
   height: 140px;
   padding: 15px;
+
+  /* Display the notification above the personal photograph */
+
   z-index: 2;
 
+  /* Hide the notification until JavaScript reveals it */
+
   display: none;
+
+  /* Font and text appearance */
 
   color: #fdfffc;
   font-family: "Tiny5", serif;
   font-size: 16px;
 }
 
+/* Distinguish the promotional title from the notification text */
+
 .notification h1 {
   font-size: 22px;
   margin: 0;
 }
 
+/* DIALOGUE BOX:
+Maintain the same dialogue interface used in previous scenes.
+The fixed position keeps the character's thoughts visible
+at the bottom of the browser window. */
+
 .dialogue {
+  /* Position and horizontal alignment */
+
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Dimensions and spacing */
+
   width: 60%;
   padding: 12px 20px;
   box-sizing: border-box;
+
+  /* Background, border and typography */
 
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
@@ -82,17 +144,31 @@ body {
   font-family: "Tiny5", serif;
 }
 
+/* NEXT BUTTON:
+Reuse the navigation button design to maintain
+visual consistency throughout the visual novel. */
+
 #next-button {
+  /* Button colours and border */
+
   background-color: rgb(255, 0, 119);
   color: rgb(0, 255, 213);
   border: 3px solid rgb(216, 2, 102);
+
+  /* Font and spacing */
+
   font-family: "Tiny5", serif;
   font-size: 20px;
   padding: 5px 15px;
+
+  /* Closed eye cursor */
+
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Reverse the colours and add a shadow on hover */
 
 #next-button:hover {
   background-color: rgb(0, 255, 213);
@@ -100,10 +176,15 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* OPEN APP BUTTON:
+The button allows the player to return to the delivery app.
+It remains hidden until JavaScript reveals it
+at the appropriate moment in the dialogue sequence. */
+
 #pixel-button {
   display: none;
 
-  /*Position*/
+  /* Position the button at the bottom of the notification */
 
   position: absolute;
   display: none;
@@ -111,21 +192,25 @@ body {
   bottom: 0;
   transform: translateX(-50%);
 
-  /*Font*/
+  /* Font and text appearance */
 
   font-family: "Tiny5", serif;
   font-size: 22px;
   color: rgb(0, 255, 213);
   text-decoration: none;
 
-  /*Color for the button*/
+  /* Button colours and border */
   background-color: rgb(255, 0, 119);
   border: 4px solid rgb(216, 2, 102);
 
-  /*Cursor*/
+  /* Cursor and text behaviour */
   cursor: pointer;
   white-space: nowrap;
 }
+
+/* HOVER EFFECT:
+Reverse the button colours and add a solid shadow
+to provide visual feedback to the player. */
 
 #pixel-button:hover {
   background-color: rgb(0, 255, 213);
@@ -133,11 +218,15 @@ body {
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
 
+/* Replace the open eye cursor with a closed eye on hover */
+
 #pixel-button:hover {
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Allow buttons to inherit the cursor style */
 
 button {
   cursor: inherit;

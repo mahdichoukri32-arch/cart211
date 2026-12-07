@@ -5,31 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home Page</title>
 
-    <!--Meta Description for my website-->
+    <!-- Meta Description for SEO -->
     <meta
       name="Description"
       content="Explore the visual game, Listen closely"
     />
 
-    <!--Open Graph for Social Sharing-->
+    <!-- Open Graph for Social Sharing -->
     <meta property="og:title" content="Home Page" />
     <meta
       property="og:Description"
       content="Explore the visual game, Listen closely"
     />
 
-    <!--Author and Copyright-->
+    <!-- Author and Copyright -->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
-    <!--External Stylesheet-->
+    <!-- External Stylesheets -->
     <link rel="Stylesheet" href="style(1).css" />
     <link rel="stylesheet" href="responsive.css" />
 
-    <!--The new Fonts-->
+    <!-- Google Fonts: Tiny5 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -37,8 +37,14 @@
       rel="Stylesheet"
     />
   </head>
+
   <body>
+    <!-- Background illustration representing the smartphone interface -->
     <div class="smartphone-background" id="smartphone-background"></div>
+
+    <!-- DIALOGUE BOX:
+    Contains the character's thoughts and the NEXT button.
+    JavaScript updates the text as the player progresses through the scene. -->
     <div class="dialogue">
       <p id="dialogue-text">
         It's 11 a.m. I've been working for six hours now. Damn, I'm so hungry.
@@ -47,26 +53,34 @@
       <button id="next-button">NEXT</button>
     </div>
 
-    <!-- Go to delivery App -->
+    <!-- Delivery app button revealed at the end of the dialogue sequence -->
     <div id="delivery-app">
       <button id="pixel-button">OPEN APP</button>
     </div>
 
-    <!--Image widget for the home page-->
+    <!-- Personal photograph displayed as a smartphone widget -->
     <img
       id="photo-widget"
       src="image/Party.png"
       alt="my friends are celebrating my birthday"
     />
+
     <script>
+      /* DIALOGUE SYSTEM:
+      The dialogues array stores the character's thoughts.
+      Each click on the NEXT button allows the player to
+      progress through the scene. */
+
       let dialogues = [
         "It's 11 a.m. I've been working for six hours now. Damn, I'm so hungry.",
         "Let me check the fridge... It's empty, as always! Ugh...",
         "I should've gone grocery shopping. Well, let me check the delivery app.",
       ];
 
+      // Start with the first dialogue in the array
       let dialogueIndex = 0;
 
+      // Access the HTML elements used during the interaction
       let Smartphone = document.getElementById("smartphone-background");
       let dialogueText = document.getElementById("dialogue-text");
       let nextButton = document.getElementById("next-button");
@@ -74,30 +88,43 @@
       let deliveryApp = document.getElementById("delivery-app");
       let OpenAppButton = document.getElementById("pixel-button");
 
+      /* SMARTPHONE INTERACTION:
+      The background and the elements displayed on the smartphone
+      change depending on the current dialogue index.
+      This simulates the character's interaction with the device. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the displayed text
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
-          // Show the smartphone home page
+
+          // Show the smartphone home page and personal photograph
           if (dialogueIndex === 1) {
             Smartphone.style.backgroundImage =
               'url("image/Smartphone_Home_Page.png")';
             photoWidget.style.display = "block";
           }
-          // Show the delivery app icon
+
+          // Change the background to introduce the delivery app
           if (dialogueIndex === 2) {
             Smartphone.style.backgroundImage =
               'url("image/Smartphone_Home_Page_Delivery App.png")';
 
+            // Hide the photograph and reveal the delivery app
             photoWidget.style.display = "none";
-
             deliveryApp.style.display = "block";
           }
         }
+
+        // Hide the NEXT button at the end of the dialogue sequence
         if (dialogueIndex === dialogues.length - 1) {
           nextButton.style.display = "none";
         }
       });
+
+      // Redirect the player to the delivery app
       OpenAppButton.addEventListener("click", function () {
         window.location.href = "delivery.html";
       });

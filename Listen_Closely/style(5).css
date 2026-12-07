@@ -1,4 +1,7 @@
-/* Main page background*/
+/* GENERAL PAGE SETTINGS:
+Maintain the black background and custom eye cursor
+used throughout the visual novel. */
+
 body {
   background-color: #000;
 
@@ -11,33 +14,52 @@ body {
     crosshair;
 }
 
+/* SMARTPHONE BACKGROUND:
+Reuse the smartphone illustration to maintain visual continuity
+between the delivery app and social media scenes. */
+
 .social-media-background {
+  /* Position the illustration behind the interface */
+
   position: fixed;
   inset: 0;
   z-index: -1;
+
+  /* Background image settings */
 
   background-image: url("image/Smartphone_Delivery_App.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover; /* contain */
+
+  /* Preserve the pixel art appearance */
+
   image-rendering: pixelated;
 }
 
-/* Scrollable restaurant list*/
+/* SCROLLABLE SOCIAL MEDIA FEED:
+The feed occupies the available space inside the interface.
+Vertical scrolling recreates the experience of browsing
+publications on a smartphone. */
 
 .social-list {
   width: 100%;
   flex: 1;
   min-height: 0;
+
+  /* Enable vertical scrolling and prevent horizontal scrolling */
+
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
+
+  /* Customize the scrollbar to match the social media interface */
 
   scrollbar-width: thin;
   scrollbar-color: rgb(3, 32, 55) #42dbcc;
 }
 
-/* Scroll instruction*/
+/* Visual instruction encouraging the player to scroll */
 
 .scroll-hint {
   color: rgb(255, 0, 81);
@@ -46,19 +68,29 @@ body {
   text-align: center;
 }
 
-/* Delivery app positioning and design*/
+/* SOCIAL MEDIA INTERFACE:
+Position the application inside the smartphone illustration.
+The bright cyan background distinguishes Hearts2Heards
+from the delivery application. */
 
 .social-media {
+  /* Position and dimensions */
+
   position: absolute;
   top: 20%;
   left: 48%;
   transform: translate(-50%);
   width: 30%;
   height: 68vh;
+
+  /* Arrange the content vertically */
+
   display: flex;
   flex-direction: column;
   padding: 10px;
   box-sizing: border-box;
+
+  /* Background, border and typography */
 
   background-color: rgb(77, 255, 237);
   border: 2px solid rgb(61, 202, 188);
@@ -66,14 +98,22 @@ body {
   font-family: "Tiny5", serif;
 }
 
+/* Center the name of the social media platform */
+
 .social-media h2 {
   text-align: center;
 }
 
+/* Distinguish the like counters from the publication text */
+
 .likes {
   color: rgb(255, 26, 156);
 }
-/* Restaurant cards*/
+
+/* SOCIAL MEDIA PUBLICATIONS:
+Each publication uses the same class to maintain
+a consistent appearance throughout the feed.
+Borders and margins visually separate the different posts. */
 
 .social {
   background: rgb(77, 255, 237);
@@ -83,9 +123,15 @@ body {
   margin-bottom: 8px;
 }
 
+/* Spacing above the publication titles */
+
 .social h3 {
   margin-top: 8px;
 }
+
+/* PUBLICATION IMAGES:
+The images occupy the available width of each publication.
+The automatic height preserves their original proportions. */
 
 #social-image {
   width: 100%;
@@ -93,12 +139,20 @@ body {
   image-rendering: pixelated;
 }
 
-/*Data collection Phase*/
+/* DATA COLLECTION PHASE:
+JavaScript adds the data-collection class to the body.
+The original cyan interface becomes darker and red,
+creating a visual contrast between the two phases of the game. */
+
+/* Modify the main social media interface */
+
 .data-collection .social-media {
   background-color: #290009;
   color: #ff334d;
   border-color: #ff0022;
 }
+
+/* Modify the appearance of individual publications */
 
 .data-collection .social {
   background-color: #410013;
@@ -106,9 +160,16 @@ body {
   border-color: #fdfffc;
 }
 
+/* Modify the colour of the counters during the second phase */
+
 .data-collection .likes {
   color: #ff334d;
 }
+
+/* SURVEILLANCE ICON:
+JavaScript replaces the original heart symbols with eye images.
+The vertical alignment allows the icons to appear alongside
+the number of views. */
 
 .eye-price {
   width: 25px;
@@ -117,17 +178,25 @@ body {
   image-rendering: pixelated;
 }
 
-/* Visual novel dialogue box*/
+/* DIALOGUE BOX:
+Maintain the same dialogue interface used in previous scenes
+so that the player can easily follow the character's reactions. */
 
 .dialogue {
+  /* Position and horizontal alignment */
+
   position: fixed;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
 
+  /* Dimensions and spacing */
+
   width: 60%;
   padding: 12px 20px;
   box-sizing: border-box;
+
+  /* Background, border and typography */
 
   background-color: rgb(77, 255, 237, 0.9);
   border: 3px solid rgb(68, 224, 209);
@@ -136,15 +205,22 @@ body {
   font-family: "Tiny5", serif;
 }
 
+/* Preserve line breaks introduced in the JavaScript dialogues */
+
 #dialogue-text {
   white-space: pre-line;
 }
+
+/* Shared eye icon styling from the dialogue interface */
+
 #game-eye {
   display: none;
   width: 48px;
   height: auto;
   image-rendering: pixelated;
 }
+
+/* Alternative dialogue appearance for interactive game prompts */
 
 .dialogue.game-prompt {
   background-color: rgb(255, 0, 119);
@@ -154,27 +230,45 @@ body {
   text-align: center;
 }
 
+/* Display the eye icon when the game-prompt class is active */
+
 .dialogue.game-prompt #game-eye {
   display: block;
 }
 
+/* NEXT BUTTON:
+Reuse the navigation button design to maintain
+visual consistency throughout the game. */
+
 #next-button {
+  /* Colours and border */
+
   background-color: rgb(255, 0, 119);
   color: rgb(0, 255, 213);
   border: 3px solid rgb(216, 2, 102);
+
+  /* Font and spacing */
+
   font-family: "Tiny5", serif;
   font-size: 20px;
   padding: 5px 15px;
+
+  /* Closed eye cursor */
+
   cursor:
     url("image/Close_eye.png") 0 0,
     crosshair;
 }
+
+/* Reverse the colours and add a shadow on hover */
 
 #next-button:hover {
   background-color: rgb(0, 255, 213);
   color: rgb(255, 0, 119);
   box-shadow: 5px 5px 0 rgb(216, 2, 102);
 }
+
+/* Allow buttons to inherit the cursor style */
 
 button {
   cursor: inherit;

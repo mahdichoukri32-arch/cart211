@@ -21,7 +21,7 @@
     <!--Author and Copyright-->
     <meta name="author" content="Mariam-Choukri Mahdi" />
     <meta
-      name="copyrith"
+      name="copyright"
       content="Mariam-Choukri Mahdi, student project, 2026"
     />
 
@@ -38,7 +38,18 @@
     />
   </head>
   <body>
+    <!-- MIND BACKGROUND:
+    Unlike the previous scenes representing digital devices,
+    this illustration represents the character's inner thoughts.
+    It introduces a moment of reflection before the second
+    phase of the visual novel. -->
+
     <div class="mind-background" id="mind-background"></div>
+
+    <!-- DIALOGUE BOX:
+    The character begins to question the personalized recommendations
+    encountered throughout the different digital platforms.
+    The NEXT button allows the player to follow this reflection. -->
 
     <div class="dialogue">
       <p id="dialogue-text">
@@ -49,6 +60,12 @@
     </div>
 
     <script>
+      /* DIALOGUE SYSTEM:
+      The dialogues connect the character's previous experiences
+      with the search engine, mailbox and social media.
+      This sequence introduces doubts about the collection
+      of personal information before the second phase of the game. */
+
       let dialogues = [
         "But why did I receive those recommendations in my inbox?",
         "It was my first time visiting The Fold Line. \nI didn't even subscribe to their newsletter.",
@@ -57,20 +74,34 @@
         "Maybe I'm overthinking...",
       ];
 
+      // Start with the first dialogue in the array
+
       let dialogueIndex = 0;
+
+      // Access the dialogue text and navigation button
 
       let dialogueText = document.getElementById("dialogue-text");
       let nextButton = document.getElementById("next-button");
 
+      /* DIALOGUE AND NAVIGATION:
+      Each click on the NEXT button reveals another thought.
+      Once the reflection is complete, the player can continue
+      to the second phase of the visual novel. */
+
       nextButton.addEventListener("click", function () {
+        // Check if there are more dialogues to display
+
         if (dialogueIndex < dialogues.length - 1) {
+          // Move to the next dialogue and update the displayed text
           dialogueIndex++;
           dialogueText.textContent = dialogues[dialogueIndex];
 
+          // Redirect the player to the second smartphone scene
           if (dialogueIndex === dialogues.length - 1) {
             nextButton.textContent = "CONTINUE →";
           }
         } else {
+          // Change the button text at the end of the dialogue sequence
           window.location.href = "data_collection_phone.html";
         }
       });

@@ -1,3 +1,8 @@
+/* GENERAL PAGE SETTINGS:
+The body occupies the entire browser window.
+The default cursor is replaced with an eye icon,
+introducing the theme of surveillance. */
+
 body {
   background-color: #000;
 
@@ -5,12 +10,21 @@ body {
 
   width: 100%;
   height: 100vh;
+
+  /* Custom cursor with a crosshair as a fallback */
+
   cursor:
     url("image/Cursor.png") 0 0,
     crosshair;
 }
 
+/* INTRODUCTION CONTENT:
+This container groups the title, slogan and START button.
+Its position is adjusted to fit the background illustration. */
+
 .intro-content {
+  /* Position and dimensions */
+
   position: absolute;
   left: 15%;
   top: 15%;
@@ -18,10 +32,15 @@ body {
   width: 35%;
   gap: 0;
   text-align: left;
+
+  /* Use flexbox to arrange the elements vertically */
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
+
+/* Override the default title positions inside the introduction */
 
 .intro-content h1,
 .intro-content h2 {
@@ -32,61 +51,40 @@ body {
   width: 100%;
 }
 
+/* BACKGROUND ILLUSTRATION:
+The fixed position and inset property allow the illustration
+to occupy the entire browser window. */
+
 .home {
   position: fixed;
   inset: 0;
   z-index: 0;
 
+  /* Background image settings */
+
   background-image: url("image/home-page.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
+
+  /* Preserve the sharp edges of the pixel art */
+
   image-rendering: pixelated;
 }
 
-#pixel-button {
-  /*Position*/
-
-  display: inline-block;
-  position: static;
-  margin: 100px;
-  padding: 15px 50px;
-
-  /*Font*/
-
-  font-family: "Tiny5", serif;
-  font-size: 40px;
-  color: rgb(0, 255, 213);
-  text-decoration: none;
-
-  /*Color for the button*/
-  background-color: rgb(255, 0, 119);
-  border: 4px solid rgb(216, 2, 102);
-  box-shadow: 6px 6px 0 rgb(216, 2, 102);
-  border-radius: 0;
-  text-decoration: none;
-
-  /*Cursor*/
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-#pixel-button:hover {
-  background-color: rgb(0, 255, 213);
-  color: rgb(255, 0, 119);
-  box-shadow: 5px 5px 0 rgb(216, 2, 102);
-}
-
-#pixel-button:hover {
-  cursor:
-    url("image/Close_eye.png") 0 0,
-    crosshair;
-}
+/* MAIN TITLE:
+The Tiny5 font and bright cyan colour reinforce
+the pixel art aesthetic of the visual novel. */
 
 h1 {
+  /* Font and colour */
+
   font-family: "Tiny5", serif;
   font-size: 100px;
   color: rgb(0, 255, 229);
+
+  /* Default position of the main title */
+
   position: absolute;
   top: 1%;
   left: 50%;
@@ -94,15 +92,73 @@ h1 {
   margin: 0;
 }
 
+/* SLOGAN:
+A smaller font size and contrasting pink colour
+distinguish the slogan from the main title. */
+
 h2 {
+  /* Font and colour */
+
   font-family: "Tiny5", serif;
   font-size: 30px;
   color: rgb(255, 0, 132);
+
+  /* Default position of the slogan */
+
   position: absolute;
   top: 9%;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
+}
+
+/* START BUTTON:
+The rectangular shape, bright colours and solid shadow
+create a button inspired by retro video game interfaces. */
+
+#pixel-button {
+  /*Position and spacing*/
+
+  display: inline-block;
+  position: static;
+  margin: 100px;
+  padding: 15px 50px;
+
+  /*Font and text appearance*/
+
+  font-family: "Tiny5", serif;
+  font-size: 40px;
+  color: rgb(0, 255, 213);
+  text-decoration: none;
+
+  /*Button colours, border and pixelated shadow*/
+  background-color: rgb(255, 0, 119);
+  border: 4px solid rgb(216, 2, 102);
+  box-shadow: 6px 6px 0 rgb(216, 2, 102);
+  border-radius: 0;
+  text-decoration: none;
+
+  /*Cursor and text behaviour*/
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* HOVER EFFECT:
+Reverse the main colours and reduce the shadow
+to provide visual feedback when hovering over the button. */
+
+#pixel-button:hover {
+  background-color: rgb(0, 255, 213);
+  color: rgb(255, 0, 119);
+  box-shadow: 5px 5px 0 rgb(216, 2, 102);
+}
+
+/* Replace the open eye cursor with a closed eye on hover */
+
+#pixel-button:hover {
+  cursor:
+    url("image/Close_eye.png") 0 0,
+    crosshair;
 }
 
 a,

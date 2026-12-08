@@ -482,16 +482,24 @@ and adapt its height to the promotional message. */
   that exceed the height of the interface. */
 
   .mail-open {
-    position: absolute;
-    inset: 0;
+    position: static;
+    flex: 1;
+    min-width: 0;
     width: 100%;
-    height: 100%;
+    height: auto;
     max-height: none;
     box-sizing: border-box;
     padding: 8px;
     background-color: white;
-    overflow-y: auto;
-    z-index: 10;
+    overflow-wrap: anywhere;
+  }
+
+  /* Hide the navigation menu and search bar
+when an email is open on mobile */
+
+  .mail-content:has(.mail-open[style*="block"]) .mail-menu,
+  .mail-content:has(.mail-open[style*="block"]) header {
+    display: none;
   }
 
   /* Reduce the size of the simulated website URLs */

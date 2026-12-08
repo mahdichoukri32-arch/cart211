@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home Page</title>
+    <title>Search Engine</title>
 
     <!--Meta Description for my website-->
     <meta
@@ -46,34 +46,31 @@
     Each design contains a title, an illustration and a description.
     The website remains hidden until the player chooses to open it. -->
     <div class="page">
-      <h1>The Fold line</h1>
+      <h1>The Fold Line</h1>
       <article>
         <h2>Design Ideas</h2>
 
         <!-- First design recommendation: animal patterns -->
         <div class="design">
-          <h3>Animals Patterns</h3>
+          <h3>Animal Patterns</h3>
           <img src="image/leopard_patterns.png" alt="leopard_patterns" />
-          <p>Leopard patterns are getting back!</p>
+          <p>Leopard prints are making a comeback!</p>
         </div>
 
         <!-- Second design recommendation: polka dots -->
         <div class="design">
-          <h3>Dolka Polt</h3>
+          <h3>Polka Dolk</h3>
           <img src="image/dolka.png" alt="polka_patterns" />
-          <p>
-            Dolka Polt patterns with brown and blue as colour combination are
-            trendy!
-          </p>
+          <p>Polka dots in brown and blue colour combinations are trending!</p>
         </div>
 
         <!-- Third design recommendation: fruit patterns -->
         <div class="design">
-          <h3>Fruits Patterns</h3>
+          <h3>Fruit Patterns</h3>
           <img src="image/fruits-patterns.png" alt="fruits_patterns" />
           <p>
-            The inside of the fruit has become a visual feature of the suitcase
-            as a whole
+            The interior of the fruit inspires the overall design of the
+            suitcase.
           </p>
         </div>
       </article>
@@ -89,9 +86,9 @@
       Introduce the fictional search engine through its logo,
       slogan and interactive SEARCH button. -->
       <div id="browser-home">
-        <img src="image/Waterwolf.png" alt="Waterworlf logo" />
+        <img src="image/Waterwolf.png" alt="Waterwolf logo" />
 
-        <h1>Waterworlf</h1>
+        <h1>Waterwolf</h1>
 
         <!-- The slogan changes during the data collection phase -->
         <p id="new-slogan">What are you searching for today?</p>
@@ -111,7 +108,7 @@
 
         <!-- Simulate a search bar with a predefined research query -->
         <div class="search-bar">
-          <span>Popular design patterns summer 2026</span>
+          <span>Popular design patterns for summer 2026</span>
           <span>⌕</span>
         </div>
 
@@ -129,7 +126,7 @@
               <p class="link">
                 https://www.esthétique.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
               </p>
-              The Top 10 patterns design, you must know for the years XXXX
+              The Top 10 Design Patterns You Need to Know for 2026
             </div>
 
             <!-- SECOND SEARCH RESULT:
@@ -139,7 +136,7 @@
 
             <div class="research" id="fold-line">
               <h3>The Fold Line</h3>
-              <p>Dolk Polta, Leopard stripes, what is trending this summer!</p>
+              <p>Polka Dots and Leopard Prints: What's Trending This Summer?</p>
               <p class="link">
                 https://www.thefoldline.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
               </p>
@@ -149,7 +146,7 @@
 
             <div class="research">
               <h3>Alexandra Query</h3>
-              <p>The XXXX Trends To Look up for this season</p>
+              <p>The Top Trends to Look Out for This Season</p>
               <p class="link">
                 https://www.thefoldline.com/suitcase/design/aesthetic-suitcase-patterns-trends-2026
               </p>
@@ -235,7 +232,10 @@
 
     <div class="notification">
       <h1>⚬ NEW NOTIFICATION</h1>
-      <p>New e-mail, do you want to see ?</p>
+      <p>
+        New e-mail <br />
+        Would you like to read it?
+      </p>
       <a href="e-mail.html"><button id="open-mail">OPEN MAIL</button></a>
     </div>
 
@@ -305,9 +305,9 @@
         // Replace the original dialogue sequence
 
         dialogues = [
-          "Okay it's not funny what happend to Waterwolf?",
-          "The Fold Line was never placed like that",
-          "I have to check that !",
+          "Okay, this isn't funny. What happened to Waterwolf?",
+          "The Fold Line wasn't at the top before.",
+          "I have to check this!",
           "Would you like AI to help you?",
         ];
 
@@ -326,7 +326,7 @@
         // Replace the original search result description
 
         foldLine.querySelector("p").textContent =
-          "We know the design that you need! Come to visit us!";
+          "We know exactly what designs you need! Come visit us!";
 
         // Change the slogan to suggest the collection of personal data
 
@@ -421,7 +421,7 @@
             "Wait... How does this website know so much about my work?";
         } else {
           dialogueText.textContent =
-            "Yeah, I'll check it myself. \nI can see that polka dots are trending, especially in blue and brown colour palettes. \nNext, animal prints like leopard and fruit patterns seem to be making a comeback.";
+            "Yeah, I'll check it myself. \nI can see that polka dots are trending, especially in blue and brown colour palettes. \nLeopard prints and fruit patterns also seem to be making a comeback.";
         }
         // Hide the choices and display The Fold Line website
         choices.style.display = "none";

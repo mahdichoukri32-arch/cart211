@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home Page</title>
+    <title>Social Media</title>
 
     <!--Meta Description for my website-->
     <meta
@@ -71,8 +71,8 @@
             alt="two adorable puppies"
           />
           <p>
-            Our beautiful pupies, Samba has been reconnected to its little
-            brothers. Say hello, to Zumba 🐶!!
+            Our beautiful puppy Samba has been reunited with his little brother.
+            Say hello to Zumba 🐶!!
           </p>
 
           <!-- Display the number of likes received by the publication -->
@@ -85,7 +85,7 @@
         <div class="social" id="pizza_ad">
           <img id="social-image" src="image/pizza.png" alt="orange-chicken" />
           <h3>Pizzabolic ✔︎</h3>
-          <p>Two large pizza and a bucket of 6 wings for 10 $ every XXX 🍕!</p>
+          <p>Two large pizzas and a bucket of 6 wings for $10 every XXX 🍕!</p>
           <p class="likes">♡ 150 likes</p>
         </div>
 
@@ -95,8 +95,8 @@
           <h3>Coffee Break</h3>
           <img id="social-image" src="image/best-coffee.png" alt="coffee" />
           <p>
-            After a long week, what is not better than a good latte from
-            December café !!
+            After a long week, what's better than a good latte from December
+            Café !!
           </p>
           <p class="likes">♡ 50 likes</p>
         </div>
@@ -112,10 +112,11 @@
             src="image/burger_restaurant.png"
             alt="burger"
           />
-          <p>New location open tommorrow !!</p>
+          <p>New location opens tommorrow !!</p>
           <p>
-            The new Out-In will be next the station XXX and will get an new
-            interior design from the others location. We wait for you!!
+            The new Out-In will be next to XXX station and it will feature a
+            different interior design from our others location. We look forward
+            to seeing you!
           </p>
           <p class="likes">♡ 128 likes</p>
         </div>
@@ -128,9 +129,9 @@
         <div class="social" id="question">
           <h3>Question ? 🧐</h3>
           <p>
-            Don't yall realize we get our social media and even other plateform
-            algorithm a bit too precise<br />
-            It seem our electornic devices listen to us
+            Don't you all think the algorithms on social media and other
+            platforms are becoming a little too accurate?<br />
+            It seems like our electronic devices are listening to us.
           </p>
           <p class="likes">♡ 10 likes</p>
         </div>
@@ -158,14 +159,14 @@
       previous online activities. */
 
       let dialogues = [
-        "Let's take a break and check my Hearts2Heards.",
+        "Let's take a break and check my Hearts2Heart.",
         "Those are such cute puppies !!",
-        "Now there is an interesting promotion. \nIt seems it's for the month. They are generous!!",
-        "It's been a while, I didn't see Charlie. I want to meet her again. But, I don't have time...",
+        "Now there is an interesting promotion. \nIt seems like the offer lasts all month. How generous!",
+        "It's been a while since I last saw Charlie. I want to meet her again. But I don't have time...",
         "Wait!",
-        "There is a new Out-In location and it's near by my home. I would no longer have to wait 30 minutes!",
-        "But it's so weird that they appear after I command from them.",
-        "Look a post talking about that. I don't know if I can relate completely. Maybe it's coincidence!",
+        "There is a new Out-In location and it's near  my home. I would no longer have to wait 30 minutes!",
+        "But it's so weird that these ads appeared after I ordered from them.",
+        "Look, a post talking about this. I don't know if I can relate completely. Maybe it's a coincidence!",
       ];
 
       // Start with the first dialogue in the array
@@ -200,15 +201,15 @@
         // Replace the original dialogue sequence
 
         dialogues = [
-          "EH!? Even the visual of my social media changed it.",
-          "What happened to my likes, they turn to those weird eyes.",
-          "The advertisement turn so weirdly...",
-          "They don't hide they want to selling",
+          "EH!? Even the appearance of my social media feed has changed.",
+          "What happened to the likes? They've turned into those weird eyes.",
+          "The advertisements have become so weird...",
+          "They're not even hiding that they want to sell me things.",
           "Look, they wrote : I want your money.",
-          "What a bad joke if it's one...",
-          "Why the others post turn to ad? Charlie never wrote that before !?",
-          "Oh the last post, it was asking a question around this situation.",
-          "It's gone... I remember been there just a minute ago.",
+          "What a bad joke... if it even is one",
+          "Why have the other posts turned into ad? Charlie never wrote anything like that before!?",
+          "Oh, the last post was asking a question about this situation.",
+          "It's gone... I remember it being there just a minute ago.",
           "I have to check my computer.",
         ];
 
@@ -219,22 +220,22 @@
         // Transform the personal publication into an adoption advertisement
 
         Dog.querySelector("p").textContent =
-          "You can resist the cuteness of pupies, isn't it? So why not adopt them! Call the (418) 614-1607";
+          "You can't resist these cute of pupies,can you? So why not adopt them! Call the (418) 614-1607";
 
         // Replace the pizza promotion with a more aggressive message
 
         Pizza.querySelector("p").textContent =
-          "Your pizza are still waiting for you! Don't let them down! We want your money!";
+          "Your pizzas are still waiting for you! Don't let them down! We want your money!";
 
         // Transform the coffee publication into an advertisement
 
         Coffee.querySelector("p").textContent =
-          "The season is alway good to have delicious caramel latte in December café!! Check our new products in our application : December café.";
+          "It's always a good time for a delicious caramel latte at December café!! Check our new products in the December café app.";
 
         // Modify the first paragraph of the Out-In advertisement
 
         outIn.querySelector("p").textContent =
-          "You're not hungry? We'll make you hungry. Discover our burgers offer in Crave it - For you !";
+          "You're not hungry? We'll make you hungry. Discover our burgers deals in Crave it - For you !";
 
         // Activate the alternative visual appearance through CSS
 
